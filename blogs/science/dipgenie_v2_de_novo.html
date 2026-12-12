@@ -1,17 +1,18 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Progress of diploid genome inference algorithms towards de novo assembly quality in the human MHC | Ghanshyam Chandra</title>
-  <meta name="author" content="Ghanshyam Chandra">
-  <meta name="description" content="Assessing how closely diploid genome inference algorithms using Illumina paired-end reads approach the variant calling accuracy and phasing of de novo HiFi assembly in the HG002 MHC.">
-  <link rel="canonical" href="https://gsc74.github.io/blogs/science/dipgenie_v2_de_novo.html">
-  <meta property="og:type" content="article">
-  <meta property="og:title" content="Progress of diploid genome inference algorithms towards de novo assembly quality in the human MHC">
-  <meta property="og:description" content="Assessing how closely diploid genome inference algorithms using Illumina paired-end reads approach the variant calling accuracy and phasing of de novo HiFi assembly in the HG002 MHC.">
-  <meta property="og:url" content="https://gsc74.github.io/blogs/science/dipgenie_v2_de_novo.html">
-  <style>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Progress of diploid genome inference algorithms towards de novo assembly quality in the human MHC | Ghanshyam Chandra</title>
+<meta content="Ghanshyam Chandra" name="author"/>
+<meta content="How close are genome inference algorithms to de novo assembly? A comparison of four inference pipelines and hifiasm in the HG002 MHC, with and without Hi-C." name="description"/>
+<link href="https://gsc74.github.io/blogs/science/dipgenie_v2_de_novo.html" rel="canonical"/>
+<meta content="article" property="og:type"/>
+<meta content="Progress of diploid genome inference algorithms towards de novo assembly quality in the human MHC" property="og:title"/>
+<meta content="How close are genome inference algorithms to de novo assembly? A comparison of four inference pipelines and hifiasm in the HG002 MHC, with and without Hi-C." property="og:description"/>
+<meta content="https://gsc74.github.io/blogs/science/dipgenie_v2_de_novo.html" property="og:url"/>
+<style>
     :root { color-scheme: light; }
     * { box-sizing: border-box; }
     html { scroll-padding-top: 20px; }
@@ -79,91 +80,111 @@
   </style>
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Skip to article</a>
-  <!-- Experimental write-up and unmodified figures: gsc74/DipGenie at 2c58b99ef43975e2b016c9538b8326c4eda3ab69. -->
-  <main id="main-content">
-    <article>
+<a class="skip-link" href="#main-content">Skip to article</a>
+<!-- Experimental write-up and unmodified figures: gsc74/DipGenie at 2c58b99ef43975e2b016c9538b8326c4eda3ab69. -->
+<main id="main-content">
+<article>
 <header>
-  <nav class="nav" aria-label="Breadcrumb"><a href="../../index.html#blogs-menu">Home / Blogs</a> · <a href="https://github.com/gsc74/DipGenie">DipGenie</a></nav>
-  <p class="eyebrow"><time datetime="2026-12">December 2026</time> · Ghanshyam Chandra</p>
-  <h1>Progress of diploid genome inference algorithms towards de novo assembly quality in the human MHC</h1>
-  <p class="standfirst">We assess how closely diploid genome inference algorithms using Illumina paired-end reads approach the variant calling accuracy and phasing of de novo HiFi assembly in the HG002 major histocompatibility complex (MHC).</p>
+<nav aria-label="Breadcrumb" class="nav"><a href="../../index.html#blogs-menu">Home / Blogs</a> · <a href="https://github.com/gsc74/DipGenie">DipGenie</a></nav>
+<p class="eyebrow"><time datetime="2026-12">December 2026</time> · Ghanshyam Chandra</p>
+<h1>Progress of diploid genome inference algorithms towards de novo assembly quality in the human MHC</h1>
+<p class="standfirst">We assess how closely diploid genome inference algorithms using Illumina paired-end reads approach the variant calling accuracy and phasing of de novo HiFi assembly in the HG002 major histocompatibility complex (MHC).</p>
 </header>
-
-<section class="highlight" id="summary" aria-labelledby="summary-title">
-  <h2 id="summary-title">Summary</h2>
-  <p>We tested <strong>DipGenie v2</strong> on the major histocompatibility complex (MHC) of HG002, a human sample with high-quality benchmark sequences. The goal was to see how close inference from Illumina paired-end reads can come to <strong>de novo assembly from long, accurate HiFi reads</strong>.</p>
-  <ul>
-    <li><strong>Large DNA changes:</strong> with additional Hi-C reads, DipGenie v2 achieves structural-variant F1 scores comparable to or higher than hifiasm across all six tested depths. Some differences are near-ties.</li>
-    <li><strong>Keeping the two inherited copies separate:</strong> at total coverage with Hi-C, DipGenie v2 reaches <strong>0.80% global haplotype-marker mismatch</strong> and <strong>1.01% switch error</strong>.</li>
-    <li><strong>Useful sequence information at low depth:</strong> among the tested depths, hifiasm first exceeds DipGenie v2’s 2× sequence quality value at 16×. This measure uses read support, including reads also used for inference.</li>
-  </ul>
-  <p>These results show progress towards assembly quality in one person’s MHC. Higher-depth hifiasm still provides better SNP accuracy and phasing, and DipGenie v2 cannot yet discover alleles absent from its reference panel.</p>
+<section aria-labelledby="summary-title" class="highlight" id="summary">
+<h2 id="summary-title">Summary</h2>
+<p>Genome inference algorithms are making progress towards de novo assembly quality in variant calling and haplotype phasing. We assess this progress in the HG002 major histocompatibility complex (MHC), comparing DipGenie v2 and three other genome-inference pipelines with the de novo assembler hifiasm. The inference pipelines use Illumina paired-end reads; hifiasm uses PacBio HiFi reads. We evaluate both input conditions, with and without Hi-C, at six read-depth settings.</p>
+<ul>
+<li><strong>Variant calling accuracy:</strong> with Hi-C, an inference pipeline achieves the highest structural variant (SV) F1 at each tested setting. At 32×, VG + HapCUT2, DipGenie v2 and hifiasm obtain SV F1 of 0.9265, 0.9262 and 0.9259, respectively. These differences are below 0.001 on a benchmark of 88 SVs.</li>
+<li><strong>Haplotype phasing:</strong> at 32× with Hi-C, DipGenie v2 has the lowest switch error rate (SER) and global haplotype-marker mismatch (MM) among the inference pipelines: 0.99% and 0.88%. The corresponding hifiasm rates are 0.19% and 0.15%.</li>
+<li><strong>Sequence quality value (QV):</strong> DipGenie v2 at 2× obtains QV 43.56 without Hi-C and 44.54 with Hi-C. Among the tested depths, hifiasm first exceeds these values at 16×. QV uses an Illumina read set that overlaps the inference inputs and does not provide independent validation.</li>
+</ul>
+<p>The comparison identifies differences by metric and sequencing depth. With Hi-C, hifiasm has higher SNP F1 and lower SER and global MM than the inference pipelines at 16×, 32× and Total. The 2×–16× assembly runs are below hifiasm’s usual coverage guidance. The results concern HG002’s MHC and do not establish equivalence between inference and de novo assembly.</p>
 </section>
-
-<nav class="toc" aria-label="Contents">
-  <strong>In this article</strong>
-  <ol>
-    <li><a href="#motivation">The opportunity in existing short-read data</a></li>
-    <li><a href="#two-genomes">Two ways to reconstruct two haplotypes</a></li>
-    <li><a href="#experimental-design">Experimental design</a></li>
-    <li><a href="#evaluation">What we measure</a></li>
-    <li><a href="#results">Results and figures</a></li>
-    <li><a href="#broader-impact">What closing the gap could enable</a></li>
-    <li><a href="#reproducibility">Reproduce the comparison</a></li>
-    <li><a href="#takeaways">Takeaways</a></li>
-    <li><a href="#references">References</a></li>
-  </ol>
+<nav aria-label="Contents" class="toc">
+<strong>In this article</strong>
+<ol>
+<li><a href="#motivation">Motivation: cost, time, data and scale</a></li>
+<li><a href="#two-genomes">Genome inference and de novo assembly</a></li>
+<li><a href="#experimental-design">Experimental design</a></li>
+<li><a href="#evaluation">Evaluation metrics</a></li>
+<li><a href="#results">Results by evaluation metric</a></li>
+<li><a href="#broader-impact">Implications for genome inference</a></li>
+<li><a href="#reproducibility">Reproduce the comparison</a></li>
+<li><a href="#takeaways">Takeaways</a></li>
+<li><a href="#references">References</a></li>
+</ol>
 </nav>
-
 <section id="motivation">
-  <h2>1. The opportunity in existing short-read data</h2>
-  <p>A large part of population genomics has been built with short-read sequencing. From GenomeIndia to UK Biobank, major projects have already collected DNA sequences from hundreds of thousands of people. Those reads are a substantial scientific resource: they connect genetic variation to population history, health records and measured traits. The question is how much more information we can recover from them.</p>
-  <p>The scale is visible in these published datasets. The counts below describe the cited reports, rather than the current sizes of the programmes.</p>
-  <div class="table-scroll" role="region" aria-label="Population sequencing projects" tabindex="0">
-    <table>
-      <caption>Examples of large short-read whole-genome sequencing efforts</caption>
-      <thead><tr><th scope="col">Project</th><th scope="col">Published scale</th><th scope="col">Why it matters here</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">GenomeIndia</th><td>10,074 people sequenced; 83 population groups (2025)</td><td>Extends genomic resources across India’s diverse populations. The project includes Illumina short-read sequencing. <a href="#ref-genomeindia">[1]</a></td></tr>
-        <tr><th scope="row">UK Biobank</th><td>490,640 participants (2025)</td><td>Illumina whole genomes linked to extensive health and phenotype information. <a href="#ref-ukb">[2]</a></td></tr>
-        <tr><th scope="row">All of Us</th><td>245,388 genome sequences in the 2024 release</td><td>A diverse US research cohort with a large short-read sequencing resource. <a href="#ref-allofus">[3]</a></td></tr>
-        <tr><th scope="row">NHLBI TOPMed</th><td>53,831 genomes in the 2021 report</td><td>Illumina whole-genome sequencing across studies of heart, lung, blood and related traits. <a href="#ref-topmed">[4]</a></td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p>Short reads are excellent at revealing many local sequence differences. The harder task is to connect those differences over long distances and resolve large or repetitive changes. Long reads help by spanning more sequence at once, but existing short-read datasets remain valuable even as new long-read projects grow. A method that recovers more accurate haplotypes from existing reads could make the original sequencing investment useful for additional questions.</p>
-  <aside class="highlight">
-    <p><strong>The broader opportunity:</strong> better genome inference could turn existing short-read collections into richer maps of inherited variation. If the accuracy gains extend across people and genomic regions, researchers could revisit old datasets with new questions about disease, gene regulation and human diversity.</p>
-  </aside>
-  <p>Our MHC experiment tests one step towards that goal. We evaluate both Illumina-only inputs and Illumina supplemented by Hi-C. Hi-C is a separate experiment that supplies long-range information; the phasing gains in the combined-input runs therefore cannot be assumed for an archive containing only ordinary short reads.</p>
-</section>
+<h2>1. Why the comparison matters: cost, time, data and scale</h2>
+<p>Large population-genomics projects have generated extensive short-read datasets. GenomeIndia, UK Biobank, All of Us and TOPMed collectively represent hundreds of thousands of sequenced individuals. These datasets support studies of genetic variation and population history. In cohorts with linked health records and measured traits, they also support studies of genotype–phenotype associations. More accurate haplotype inference could make existing reads useful for additional analyses.</p>
+<p>The scale is visible in these published datasets. The counts below describe the cited reports, rather than the current sizes of the programmes.</p>
+<div aria-label="Population sequencing projects" class="table-scroll" role="region" tabindex="0">
+<table>
+<caption>Examples of large short-read whole-genome sequencing efforts</caption>
+<thead><tr><th scope="col">Project</th><th scope="col">Sequenced individuals in the cited report</th><th scope="col">Dataset description</th></tr></thead>
+<tbody>
+<tr><th scope="row">GenomeIndia</th><td>10,074 people sequenced; 83 population groups (2025)</td><td>Extends genomic resources across India’s diverse populations. The project includes Illumina short-read sequencing. <a href="#ref-genomeindia">[1]</a></td></tr>
+<tr><th scope="row">UK Biobank</th><td>490,640 participants (2025)</td><td>Illumina whole genomes linked to extensive health and phenotype information. <a href="#ref-ukb">[2]</a></td></tr>
+<tr><th scope="row">All of Us</th><td>245,388 genome sequences in the 2024 report</td><td>A diverse US research cohort with a large short-read sequencing resource. <a href="#ref-allofus">[3]</a></td></tr>
+<tr><th scope="row">NHLBI TOPMed</th><td>53,831 genomes in the 2021 report</td><td>Illumina whole-genome sequencing across studies of heart, lung, blood and related traits. <a href="#ref-topmed">[4]</a></td></tr>
+</tbody>
+</table>
+</div>
+<p>Short-read sequencing supports SNP and small-indel detection, but phasing distant variants and resolving repetitive or structurally variable regions remain difficult. Long reads can span sequences that short reads cannot resolve individually. Reference panels provide a complementary source of information: haplotypes assembled in some individuals can help interpret short reads from others.</p>
+<aside class="highlight"><p><strong>Reusing existing sequencing data.</strong> If genome inference recovers more accurate haplotype sequences from archived reads, large cohorts could support additional analyses of phased variation without sequencing every participant again. The benefit would depend on reference-panel representation, computational cost and accuracy across individuals and genomic regions.</p></aside>
+<p>The MHC comparison evaluates both Illumina-only inputs and Illumina supplemented by Hi-C. Hi-C provides additional linkage evidence, so the phasing results from the combined-input runs do not apply directly to cohorts containing only Illumina paired-end reads.</p>
 
+<h3 id="sequencing-cost">Sequencing cost: what would new data cost?</h3>
+<p>The financial motivation is strongest when the short reads already exist. Additional long-read sequencing requires a new data-generation budget, whereas reanalysis uses data acquired previously. The table gives explicit public service prices in US dollars, checked on 12 December 2026. These are named provider examples with different allocations and services, not coverage-matched price estimates for this MHC experiment.</p>
+<div aria-label="Public sequencing service prices" class="table-scroll" role="region" tabindex="0"><table>
+<caption>Illustrative library-preparation and sequencing charges</caption>
+<thead><tr><th scope="col">Data and provider</th><th scope="col">Published allocation</th><th scope="col">Listed charges (USD)</th><th scope="col">Scope</th></tr></thead>
+<tbody>
+<tr><th scope="row">Illumina human WGS, SeqCenter</th><td>Advertised 60× package; at least 200 Gb; 2 × 151 bp reads</td><td><strong>$900 per sample</strong></td><td>Library preparation, sequencing, FASTQ files and sequencing summaries. Public service price. <a href="#ref-seqcenter-prices">[13]</a></td></tr>
+<tr><th scope="row">PacBio HiFi, QB3 Berkeley</th><td>One Revio NX SMRT-cell use; listed yield 60–120 Gb</td><td>$485 preparation + $805 sequencing = <strong>$1,290</strong></td><td>External-user rate effective after 1 June 2026. Yield varies with sample and application. <a href="#ref-qb3-prices">[14]</a></td></tr>
+<tr><th scope="row">PacBio HiFi, larger QB3 allocation</th><td>One Revio NX cell across three uses; listed total yield 180–360 Gb</td><td>$485 preparation + $2,415 sequencing = <strong>$2,900</strong></td><td>Calculated allocation for one prepared sample receiving all three uses; external-user rate. <a href="#ref-qb3-prices">[14]</a></td></tr>
+<tr><th scope="row">Hi-C, University of Oregon GC3F</th><td>Phase Genomics preparation plus a dedicated NextSeq 2000 P1 run; up to 100 million 2 × 150 bp read pairs</td><td>$1,763 preparation + $2,392 sequencing = <strong>$4,155</strong></td><td>Calculated sum of external-user preparation and dedicated-run charges. A shared run would have a different allocation and price. <a href="#ref-oregon-prices">[15]</a></td></tr>
+</tbody></table></div>
+<p>The totals include the listed preparation and sequencing components. DNA extraction, separately billed QC, downstream analysis and other services are additional where required. The SeqCenter and Oregon pages do not state an effective date. Their prices are reported as accessed, whereas QB3 specifies the June 2026 effective date.</p>
+<p>For an illustrative 3-Gb haploid genome, 60× corresponds to 180 Gb of sequence. The QB3 allocations therefore represent approximately 20–40× or 60–120× at their listed yields, before alignment and filtering losses. Hi-C is a chromatin-contact assay, often sequenced on Illumina instruments, rather than a separate sequencing platform. Its 100-million-pair allocation provides up to 30 Gb of raw sequence; usable linkage evidence depends on mapping, duplicate removal and informative variants. It is not equivalent to the aligned MHC coverage used in our experiments.</p>
+<aside class="highlight"><p><strong>The financial opportunity is data reuse.</strong> At the listed one-use QB3 rate, preparing and sequencing 1,000 HiFi samples would cost $1.29 million before additional services or volume discounts. If existing short reads support the required haplotype analysis, inference could avoid that new sequencing expenditure. Computing, reference-panel preparation and any additional Hi-C data would still need to be included in a project budget.</p></aside>
+<h3 id="sequencing-throughput">Sequencing throughput and time</h3>
+<p>Sequencing capacity continues to increase. The specifications below identify the instrument, run configuration and output basis. Gb and Tb denote billions and trillions of sequenced bases, respectively. They describe manufacturer specifications, not throughput measured in the MHC benchmark.</p>
+<p>At 2 × 150 bp, published specifications give approximately 4.8–6 Tb from two NovaSeq 6000 S4 flow cells in 44 hours, compared with 16–21 Tb from two NovaSeq X Plus 25B flow cells in 48 hours. The increase is in sequencing throughput: more sequence can be generated in a similar run duration. <a href="#ref-illumina-specs">[16]</a></p>
+<div aria-label="Sequencing instrument throughput and list prices" class="table-scroll" role="region" tabindex="0"><table>
+<caption>Published instrument specifications and hardware list prices</caption>
+<thead><tr><th scope="col">Instrument and configuration</th><th scope="col">Specified output</th><th scope="col">Time basis</th><th scope="col">Published hardware price (USD)</th></tr></thead>
+<tbody>
+<tr><th scope="row">NovaSeq X, one 25B flow cell, 2 × 150 bp</th><td>Approximately 8–10.5 Tb per run</td><td>Approximately 48 hours</td><td>$985,000; US list catalogue revised 31 May 2024. <a href="#ref-illumina-specs">[16]</a> <a href="#ref-illumina-prices">[17]</a></td></tr>
+<tr><th scope="row">NovaSeq X Plus, two 25B flow cells, 2 × 150 bp</th><td>Approximately 16–21 Tb per dual-flow-cell run</td><td>Approximately 48 hours</td><td>$1,250,000; same 2024 catalogue. <a href="#ref-illumina-specs">[16]</a> <a href="#ref-illumina-prices">[17]</a></td></tr>
+<tr><th scope="row">Revio SPRQ-Nx, 15–20 kb libraries</th><td>100–120 Gb HiFi per acquisition; up to 480 Gb with four simultaneous acquisitions</td><td>24-hour acquisition; optional adaptive loading adds approximately four hours</td><td>$599,000; PacBio brochure dated 29 June 2026. <a href="#ref-revio-specs">[18]</a></td></tr>
+</tbody></table></div>
+<p>Hardware prices are dated list prices, separate from sequencing-service charges. PacBio also lists $690 per SPRQ-Nx acquisition for sequencing consumables; this excludes library preparation, instrument ownership, labour and other service costs. Its reusable cell can produce 300–360 Gb over three acquisitions for the specified library size, rather than in one 24-hour acquisition. <a href="#ref-revio-specs">[18]</a></p>
+<p>Illumina’s runtime includes cluster generation, sequencing, the automated post-run wash and base calling. PacBio’s acquisition time describes data collection. Neither includes all sample preparation and service scheduling. For example, SeqCenter states delivery of the Illumina FASTQ data within two weeks. <a href="#ref-illumina-specs">[16]</a> <a href="#ref-revio-specs">[18]</a> <a href="#ref-seqcenter-prices">[13]</a> Reusing existing reads avoids new sample preparation and sequencing, but still requires the computational analysis whose scope is described in Figure 5.</p>
+<p>The historical change in cost is substantial: NHGRI’s estimated sequencing production cost per human-sized genome fell from approximately $95.3 million in September 2001 to $525 in May 2022. Those historical estimates exclude downstream assembly, alignment and variant interpretation and are not current service quotations. <a href="#ref-nhgri-costs">[19]</a> Declining data-generation costs increase the number of genomes that can be collected; better inference can increase the analyses supported by genomes already sequenced.</p>
+<h3 id="cohort-scale">Existing data and cohort scale</h3>
+<p>Biobank sequencing is valuable partly because it is linked to phenotypes, clinical records and population sampling. If reference-based inference recovers sufficiently accurate phased variants, researchers could analyse those existing cohorts without obtaining new long-read data for every individual. This could support studies of structural variation, gene regulation, drug response and population history across substantially more samples.</p>
+<p>That potential depends on more than the cost of a sequencing run. Cohort analysis also requires representative reference panels, permitted access to reads, computational capacity and validated error rates. The MHC comparison tests accuracy in one region; it does not measure whole-genome cost savings or establish that all cohort analyses can use inference in place of assembly. In particular, obtaining new Hi-C for participants would add both laboratory work and sequencing cost.</p>
+</section>
 <section id="two-genomes">
-  <h2>2. Two ways to reconstruct two haplotypes</h2>
-  <p>For most human chromosomes, we inherit one copy from each parent. The sequence of one copy over a region is a <strong>haplotype</strong>. Recovering a diploid genome means reconstructing both copies. It also means determining which sequence differences belong together on the same copy, a task called <strong>phasing</strong>. A list of variants alone does not provide that information.</p>
-  <div class="approaches">
-    <section class="approach" aria-labelledby="assembly-heading">
-      <h3 id="assembly-heading">De novo assembly</h3>
-      <p>An assembler reconstructs sequences from the reads themselves, using overlaps and other evidence to connect fragments. In this comparison, hifiasm uses long, accurate PacBio HiFi reads and receives no panel of reference haplotypes. With sufficient evidence, assembly can recover sequence absent from existing references. <a href="#ref-hifiasm">[6]</a></p>
-    </section>
-    <section class="approach" aria-labelledby="inference-heading">
-      <h3 id="inference-heading">Genome inference</h3>
-      <p>DipGenie v2 uses reads together with a panel of known haplotypes. A pangenome graph represents shared sequences and alternative sequences in that panel. The method jointly infers two paths through the graph, combining reference-haplotype segments to explain the individual’s reads. <a href="#ref-dipgenie">[7]</a></p>
-    </section>
-  </div>
-  <p>The reference panel provides information that can be particularly helpful when few reads cover a region. It also constrains the answer: the current DipGenie v2 method cannot introduce a novel allele missing from the panel. Long-read assembly and panel-based inference therefore start with different information and have different strengths.</p>
-  <p><strong>HiFi and Hi-C are different inputs.</strong> HiFi reads provide long, accurate stretches of DNA sequence. Hi-C read pairs provide evidence linking DNA regions that were close together inside a cell. Both inference and assembly can use that linkage to help assign distant variants to the same haplotype. We test each method with and without Hi-C to distinguish local sequence accuracy from long-range phasing.</p>
-  <h3>Why the MHC?</h3>
-  <p>The major histocompatibility complex on chromosome 6 contains genes central to immune recognition. Its extensive variation, repeated sequences and long haplotypes make the region difficult to reconstruct. Better inference in the MHC can support research on immune-related traits and disease associations. <a href="#ref-mhc">[5]</a> Here we focus on HG002 because high-quality benchmark sequences let us measure errors in the inferred and assembled haplotypes.</p>
-  <p><strong>Closing the gap</strong> means approaching assembly quality on several measures at once: recovering the right variants, assigning them to the right copy, maintaining phase over long distances, and recovering accurate sequence. A high score on one measure does not establish that the entire diploid genome has been reconstructed correctly. The experiment below measures those dimensions separately.</p>
+<h2>2. Genome inference and de novo assembly</h2>
+<p>At a diploid autosomal locus, a haplotype is the sequence of one homologous chromosome over the region of interest. Diploid genome reconstruction aims to recover both haplotype sequences. Phasing determines which heterozygous alleles occur on the same homologue; an unphased variant callset does not specify these relationships.</p>
+<div class="approaches">
+<section aria-labelledby="assembly-heading" class="approach"><h3 id="assembly-heading">De novo assembly</h3>
+<p>De novo assembly reconstructs genomic sequences from sequencing reads, using sequence overlaps and other read evidence. Reconstruction is not restricted to the alleles in a reference-haplotype panel, allowing assembly to recover sequence absent from existing references. <a href="#ref-hifiasm">[6]</a></p></section>
+<section aria-labelledby="inference-heading" class="approach"><h3 id="inference-heading">Genome inference</h3>
+<p>Genome inference uses sequencing data and reference information to estimate an individual’s genomic sequence. Panel-based diploid methods combine reads with reference haplotypes to infer the two haplotypes or genotype panel variants and phase the resulting calls. A pangenome graph represents shared sequence and alternative sequences from multiple reference haplotypes. <a href="#ref-mhc">[5]</a></p></section>
+</div>
+<p>Reference haplotypes supply sequence and linkage information that may be difficult to recover from reads alone. Methods restricted to panel alleles cannot discover alleles absent from that panel; genome-inference workflows with an additional variant-discovery step need not have this restriction. The assumptions and output representations therefore depend on the method.</p>
+<p><strong>HiFi and Hi-C provide different evidence.</strong> PacBio HiFi reads are circular-consensus sequence reads. Hi-C read pairs sample chromatin contacts; pairs linking informative heterozygous loci can provide long-range phasing evidence. Both genome inference and assembly can use this evidence to assign alleles to haplotypes.</p>
+<h3>The MHC benchmark</h3>
+<p>The MHC on chromosome 6 contains genes involved in immune recognition. High allelic diversity, sequence similarity among paralogous genes and structural variation complicate read mapping, variant calling and haplotype reconstruction in this region. <a href="#ref-mhc">[5]</a> We use HG002 because its Q100 v1.1 maternal and paternal assemblies and the derived GIAB v5.0q variant benchmarks support sequence-based phasing assessment and variant evaluation.</p>
+<p>We assess progress towards de novo assembly through variant calling accuracy, phasing error, phase-block N50 and sequence QV. These metrics describe distinct properties. None alone establishes complete and correctly phased diploid reconstruction.</p>
 </section>
-
 <section id="experimental-design"><h2>3. Experimental design</h2>
-<p>We compare DipGenie v2 with DipGenie v1, VG + HapCUT2, PanGenie + HapCUT2, and the de novo assembler hifiasm. <strong>Sequencing depth</strong> is the amount of sequence data relative to the region’s length: 8× means roughly eight bases of read data per reference base, averaged over the region. In a diploid sample, that total is shared between the two copies.</p>
-
+<p>We compare DipGenie v2, DipGenie v1, VG + HapCUT2 and PanGenie + HapCUT2 with hifiasm. <strong>Sequencing depth</strong> uses the haploid MHC reference length as the denominator. For Illumina and HiFi, nominal 8× depth corresponds to eight sequenced bases per reference base, or approximately 4× per haplotype under balanced diploid coverage. Hi-C depth uses bases aligned within the MHC.</p>
 <p><strong>Reference panel.</strong> We use 108 MHC haplotypes representing 54 diploid samples from the <a href="https://zenodo.org/records/24690644">Zenodo dataset</a>. The panel excludes HG002. We add CHM13 v2.0 as the coordinate reference and construct a graph with <code>PGGB</code>. The resulting graph is cyclic and contains 109 reference paths. We evaluate CHM13 chromosome 6:28,381,555–33,301,857, spanning 4,920,303 bases. All four inference pipelines use the same underlying panel and identical Illumina subsets at each depth. We supply the panel in the graph or VCF representation each tool supports.</p>
-<p><strong>Input datasets.</strong> We extract MHC reads from the following HG002 datasets.</p>
+<p><strong>Input datasets.</strong> We extract MHC reads from the following HG002 datasets. Regional read selection and the exact read subsets are documented in the reproducibility scripts. HiFi extraction retains full reads whose primary CHM13 alignments overlap the MHC; Illumina selection includes panel-assisted regional read recovery performed before the comparison.</p>
 <div aria-label="HG002 input reads" class="table-scroll" role="region" tabindex="0"><table><caption>HG002 input reads</caption>
 <thead>
 <tr>
@@ -195,7 +216,7 @@
 </tbody>
 </table></div>
 <p>We evaluate read subsets at 2×, 4×, 8×, 16×, 32× and Total coverage. For each read type, the subsets are nested: every lower-depth subset is contained in each higher-depth subset. All methods that use Hi-C receive the same Hi-C subset at each depth, including hifiasm. In combined-input runs, the depth label applies separately to each read type. Illumina and HiFi coverage count read bases; Hi-C coverage counts aligned bases within the MHC. All depths use the haploid MHC reference length as the denominator.</p>
-<p><strong>Compared methods.</strong> Versions and commits refer to the measured runs. GFA stores a sequence graph, while VCF stores variants relative to a reference sequence. A directed acyclic graph (DAG) has no directed cycles.</p>
+<p><strong>Compared methods.</strong> The table identifies the software versions and public source revisions used for reproduction. GFA stores a sequence graph, while VCF stores variants relative to a reference sequence. A directed acyclic graph (DAG) has no directed cycles.</p>
 <div aria-label="Tools and versions used in the comparison" class="table-scroll" role="region" tabindex="0"><table><caption>Tools and versions used in the comparison</caption>
 <thead>
 <tr>
@@ -208,7 +229,7 @@
 <tr>
 <td><code>DipGenie v2</code></td>
 <td>v2.0; <code>b3455553783f</code></td>
-<td>Jointly infers both haplotypes from Illumina reads, with or without Hi-C, using the cyclic PGGB graph.</td>
+<td>Jointly infers two paths through the cyclic PGGB graph from Illumina reads, with or without Hi-C, combining segments of reference haplotypes. <a href="#ref-dipgenie">Method [7]</a></td>
 </tr>
 <tr>
 <td><code>DipGenie v1</code> / <code>DipGenie v1 + HapCUT2</code></td>
@@ -232,106 +253,98 @@
 </tr>
 </tbody>
 </table></div>
-<p>Versions of the graph-construction, alignment and evaluation tools are listed in the <a href="https://github.com/gsc74/DipGenie/blob/2c58b99ef43975e2b016c9538b8326c4eda3ab69/data/expts/MHC/README.md#configuration-and-software">MHC scripts README</a>.</p>
+<p>Versions of the graph-construction, alignment and evaluation tools are listed in the <a href="https://github.com/gsc74/DipGenie/blob/2c58b99ef43975e2b016c9538b8326c4eda3ab69/data/expts/MHC/README.md#configuration-and-software">MHC scripts README</a>. The measured DipGenie v2 build used source revision a1c19ee6b42d; the listed public revision b3455553783f differs only in its version banner.</p>
 <p>The <a href="https://hifiasm.readthedocs.io/en/latest/faq.html#what-is-the-minimum-read-coverage-required-for-hifiasm">hifiasm guidance</a> gives a usual minimum of 13× HiFi coverage per haplotype, approximately 26× under our depth definition. We include 2×–16× runs to compare behavior at matched nominal depths, although they fall below this guidance. The <a href="https://doi.org/10.1038/s41587-022-01261-x">Hi-C assembly study</a> uses around 30× HiFi and Hi-C coverage for whole-genome assembly; our experiment instead assembles extracted MHC reads. Matching depth does not make Illumina and HiFi inputs equivalent in information content.</p>
-<p>The <strong>recombination bound</strong> limits switches between reference haplotypes along the two inferred sequences. <code>DipGenie v2</code> heuristically selects 51 reference paths from the supplied panel, whereas <code>DipGenie v1</code> retains all 109. Under the MHC model used by <a href="https://doi.org/10.1101/2025.11.26.690754">DipGenie v1</a>, the smaller selected panel gives a higher expected recombination count and therefore a larger bound: <var>R</var> = 18 for <code>DipGenie v2</code> and <var>R</var> = 10 for <code>DipGenie v1</code>. Each bound applies across both inferred haplotypes and is <a href="https://github.com/gsc74/DipGenie/blob/2c58b99ef43975e2b016c9538b8326c4eda3ab69/data/expts/MHC/04_dipgenie/recombination_bound.py">computed</a> as twice the ceiling of the expected count per haplotype.</p>
-<p>We run the main inference and assembly processes using 64 physical cores of an Intel® Xeon® Platinum 8592+ CPU with 512 GB of memory. HapCUT2 rephases the same genotype calls for <code>DipGenie v1</code>, VG, and PanGenie. We exclude DiGi because it requires the commercial solver Gurobi, for which we did not have a valid license.</p>
+<p>The <strong>recombination bound</strong> limits switches between reference haplotypes along the two inferred sequences. <code>DipGenie v2</code> heuristically selects 51 reference paths from the supplied panel, whereas <code>DipGenie v1</code> retains all 109. Under the MHC model used by <a href="https://doi.org/10.1101/2025.11.26.690754">DipGenie v1</a>, the smaller selected panel gives a higher expected recombination count and therefore a larger bound: <var>R</var> = 18 for <code>DipGenie v2</code> and <var>R</var> = 10 for <code>DipGenie v1</code>. Each bound applies across both inferred haplotypes and is <a href="https://github.com/gsc74/DipGenie/blob/2c58b99ef43975e2b016c9538b8326c4eda3ab69/data/expts/MHC/04_dipgenie/recombination_bound.py">computed</a> as twice the ceiling of the expected count per haplotype. These bounds constrain native DipGenie inference; subsequent HapCUT2 phasing is not constrained by <var>R</var>.</p>
+<p>We run the main inference and assembly processes using 64 physical cores of an Intel® Xeon® Platinum 8592+ CPU with 512 GB of memory. For DipGenie v1, VG and PanGenie, the Hi-C pipeline reuses that method’s Illumina-only genotype calls. HapCUT2 phases these calls using Illumina and Hi-C reads without changing the genotypes. VG and PanGenie also use HapCUT2 with Illumina alone; DipGenie v1 retains its native phasing in that condition. We exclude DiGi because it requires the commercial solver Gurobi, for which we did not have a valid license.</p>
 </section>
-<section id="evaluation"><h2>4. What we measure</h2>
-<p>A <strong>SNP</strong> is a single-letter DNA difference; a <strong>structural variant (SV)</strong> changes a larger stretch of sequence. We use <strong>F1</strong> to balance precision (how many reported variants are correct) and recall (how many benchmark variants are recovered). F1 ranges from 0 to 1, with higher values better. An F1 of 0.96 is not the same as saying that 96% of all DNA letters are correct.</p>
-
-<p>We evaluate against the <a href="https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/release/AshkenazimTrio/HG002_NA24385_son/v5.0q/NIST_HG002_v5.0q_variant-benchmarksets_README.md">GIAB v5.0q benchmark</a>, derived from the HG002 Q100 v1.1 assemblies. The same small-variant and SV benchmark regions within the MHC are used for every method. They contain 15,357 normalized SNPs and 88 SVs. We call variants from inferred or assembled sequences with the unmodified PAV 2.4.6 workflow; PanGenie contributes its native calls. F1 is evaluated before external phasing, so the HapCUT2 pipelines share the same F1 scores with and without Hi-C.</p>
+<section id="evaluation"><h2>4. Evaluation metrics</h2>
+<p>We evaluate single-nucleotide polymorphisms (SNPs; single-nucleotide substitutions) and structural variants (SVs; at least 50 bp) separately. F1 is the harmonic mean of precision and recall. Precision is the fraction of evaluated calls matching the benchmark, and recall is the fraction of benchmark variants recovered. F1 measures variant calling performance and ranges from 0 to 1.</p>
+<p>We evaluate against the <a href="https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/release/AshkenazimTrio/HG002_NA24385_son/v5.0q/NIST_HG002_v5.0q_variant-benchmarksets_README.md">GIAB v5.0q benchmark</a>, derived from the HG002 Q100 v1.1 assemblies. The same small-variant and SV benchmark regions within the MHC are used for every method. They contain 15,357 normalized SNPs and 88 SVs. We call variants from inferred or assembled sequences with the unmodified PAV 2.4.6 workflow; PanGenie contributes its native calls. F1 is evaluated before external phasing, so each HapCUT2 pipeline has the same F1 scores with and without Hi-C.</p>
 <ul>
-<li><strong>SNP F1</strong> is the harmonic mean of genotype-aware precision and recall, computed with <code>hap.py</code> and <code>RTG vcfeval</code>.</li>
-<li><strong>SV F1</strong> is the harmonic mean of variant-level precision and recall for variants of at least 50 bases, computed with <code>Truvari bench</code> and <code>truvari refine</code>.</li>
-<li><strong>Switch error rate (SER) and global haplotype-marker mismatch (MM)</strong> use Q100 maternal- and paternal-specific 31-mers: stretches of 31 DNA letters that distinguish the two parental copies. SER, computed with <code>yak trioeval</code>, measures local switches in parental assignment. Global MM is the percentage of informative markers inconsistent with a single maternal/paternal assignment for the entire output pair, choosing the better of the two assignments.</li>
-<li><strong>Phase-block N50</strong> uses the same Q100 markers and Merqury parameters for every method: 100 short-range switches in 20,000 bases, with blocks restricted to contigs. <a href="https://doi.org/10.1186/s13059-020-02134-9">Merqury</a></li>
-<li><strong>Sequence quality value (QV)</strong> estimates base accuracy from canonical 31-mers in the output that are absent from the complete Illumina read set. We use the same validation reads at every depth and compute the Phred-scaled QV with the <a href="https://doi.org/10.1186/s13059-020-02134-9">Merqury formula</a>, using exact KMC counts.</li>
+<li><strong>SNP F1</strong> uses genotype-aware precision and recall, computed with <code>hap.py</code> and <code>RTG vcfeval</code>.</li>
+<li><strong>SV F1</strong> uses variant-level precision and recall, computed with <code>Truvari bench</code> and <code>truvari refine</code>.</li>
+<li><strong>Switch error rate (SER)</strong> measures local errors in parental haplotype assignment using <code>yak trioeval</code> and Q100 maternal- and paternal-specific 31-mers. These markers are 31-nucleotide sequences that distinguish the two parental haplotypes.</li>
+<li><strong>Global haplotype-marker mismatch (MM)</strong> is the percentage of informative markers inconsistent with a single maternal/paternal assignment for the entire output pair. We choose the better of the two possible assignments.</li>
+<li><strong>Phase-block N50</strong> is the largest length <var>L</var> for which phase blocks of length at least <var>L</var> account for at least 50% of total phase-block length. We use Q100 markers and the same Merqury parameters for every method: <code>num_switches=100</code> and <code>short_limit=20000</code> bp, with blocks restricted to individual contigs. These are short-switch thresholds, not observed error counts. <a href="https://doi.org/10.1186/s13059-020-02134-9">Merqury</a></li>
+<li><strong>Sequence quality value (QV)</strong> expresses an estimated per-base error probability on the Phred scale. We count canonical 31-mer occurrences in each output and identify those absent from the complete Illumina read set. Using exact KMC counts, we compute QV with the <a href="https://doi.org/10.1186/s13059-020-02134-9">Merqury formula</a>, summing occurrence counts across both haplotypes. A 31-mer and its reverse complement share one canonical representation. A ten-point QV increase corresponds to a tenfold decrease in estimated error probability.</li>
 </ul>
-<p>For phasing and QV, we evaluate the returned <code>DipGenie v2</code>, native <code>DipGenie v1</code>, and hifiasm sequences directly, and phased VCF consensus sequences for the HapCUT2 pipelines. Only informative markers present in an output contribute to its phasing error rates. Missing assembly sequence is not filled from the reference. The QV validation set includes Illumina reads used for inference, so QV measures read support rather than independent validation and does not assess completeness or phasing. The supporting data also retain GIAB-masked phasing scores.</p>
-<p>With HiFi alone, hifiasm produces a pair of assemblies with incomplete long-range phasing; its Hi-C mode aims to resolve both haplotypes. The <a href="https://doi.org/10.1038/s41587-022-01261-x">hifiasm paper</a> evaluates Hamming error after choosing parental orientation separately for each contig. Our global MM instead uses one orientation for the entire output pair, so the two measures are not interchangeable.</p>
-
-<p>For reading the plots, <strong>switch error</strong> describes local mistakes in connecting variants to the same parental copy. <strong>Global mismatch</strong> asks whether informative sequence markers agree with one consistent parental assignment across the whole output pair. <strong>Phase-block N50</strong> is the block length at which blocks of that length or longer account for half of the total phase-block length. One megabase (Mb) is one million DNA bases.</p>
-<p><strong>QV</strong> is a logarithmic estimate of sequence accuracy: a ten-point increase corresponds to a tenfold decrease in the estimated error rate. We interpret it alongside the other metrics because agreement with reads does not establish that all sequence has been recovered or that the two haplotypes are correctly phased.</p>
+<p>For phasing and QV, we evaluate the returned DipGenie v2, native DipGenie v1 and hifiasm sequences directly, and phased VCF consensus sequences for the HapCUT2 pipelines. Only informative markers present in an output contribute to its phasing error rates. Missing assembly sequence is not filled from the reference. The QV evaluation reads include Illumina inference inputs, so the QV comparison is not an independent validation and does not measure completeness or phasing. Supporting data also include phasing scores restricted to GIAB benchmark regions.</p>
+<p>With HiFi alone, hifiasm returns both assemblies at 4× and above with incomplete long-range phasing; its 2× run does not return both haplotypes. The <a href="https://doi.org/10.1038/s41587-022-01261-x">hifiasm paper</a> evaluates Hamming error after choosing parental orientation separately for each contig. Our global MM instead uses one orientation for the entire output pair, so the two metrics are not interchangeable.</p>
 </section>
-<section id="results"><h2>5. Results</h2>
-<p>The main findings are:</p>
-<ul>
-<li><strong>Progress at low coverage.</strong> In these MHC experiments without Hi-C, <code>DipGenie v2</code> has higher SNP and SV F1 than hifiasm at 4×, 8×, and 16×; hifiasm does not return both haplotypes at 2×. With Hi-C, <code>DipGenie v2</code> has higher SNP and SV F1 at 2×, 4×, and 8×. These comparisons are below hifiasm's usual coverage guidance.</li>
-<li><strong>Progress in SV calling accuracy.</strong> With Illumina alone, <code>DipGenie v2</code> has the highest SV F1 among the inference methods at every depth. With Hi-C, its SV F1 is comparable to or higher than the regional hifiasm scores across the six tested depths. Several comparisons with hifiasm are near-ties: 16× without Hi-C (0.9262 versus 0.9259), and 16× and 32× with Hi-C (0.9627 versus 0.9625 and 0.9262 versus 0.9259). The benchmark contains 88 SVs.</li>
-<li><strong>Low phasing error with Hi-C.</strong> At total coverage, <code>DipGenie v2</code> achieves <strong>0.80% global MM and 1.01% SER</strong>, together with SNP F1 of 0.9863 and SV F1 of 0.9627. Hi-C reduces global MM from 49.88% to 0.80% and increases phase-block N50 from 0.476 to 2.016 Mb. With Hi-C, <code>DipGenie v2</code> has the lowest SER and global MM among the inference pipelines at every depth.</li>
-<li><strong>Sequence quality at low coverage.</strong> At 2×, <code>DipGenie v2</code> reaches QV <strong>43.56 without Hi-C and 44.54 with Hi-C</strong>. Among the tested depths, hifiasm first exceeds these scores at 16× in the corresponding read setting. At 8×, <code>DipGenie v2</code> reaches QV 47.08 without Hi-C and 47.00 with Hi-C, within 1.2 QV points of hifiasm at 16× in both settings (Figure 4).</li>
-<li><strong>Remaining differences at higher coverage.</strong> At 16× with Hi-C, hifiasm has higher SNP F1 than <code>DipGenie v2</code> (0.9895 versus 0.9861) and better phasing. At 32×, its SNP F1 is 0.9992 versus 0.9855, and phase-block N50 is 3.703 versus 2.384 Mb. Among the inference pipelines, <code>VG + HapCUT2</code> has the highest SNP F1 at 16× and above without Hi-C, and at 32× and above with Hi-C. Its SV F1 also narrowly leads at 32× with Hi-C (0.9265 versus 0.9262).</li>
-</ul>
-<p><code>DipGenie v2</code> SV F1 rises from 0.9197 at 4× to 0.9627 at 8× in both input modes. After Truvari refinement, matched truth SVs increase from 79 to 84 of 88, and false-positive calls decrease from four to two. All five additional truth matches lie in one AT tandem-repeat region. We need to investigate how repeat-sequence inference and variant representation contribute to the nonmonotonic scores across depths.</p>
-<p>The figures show every method and depth, with values above the bars. Total denotes 65.01× Illumina, 38.08× HiFi, and 57.50× Hi-C.</p>
-
-<figure id="figure-1"><div aria-label="Figure 1, scroll horizontally on small screens" class="figure-scroll" role="region" tabindex="0"><a aria-label="Open Figure 1 at full resolution" href="figures/mhc_accuracy.svg"><img alt="SNP and SV F1 across read coverages, with and without Hi-C" decoding="async" height="1104" loading="lazy" src="figures/mhc_accuracy.svg" width="1392"/></a></div><figcaption><strong>Figure 1. Variant calling accuracy.</strong> We compare SNP F1 (left) and SV F1 (right) without Hi-C (top) and with Hi-C (bottom). Higher values indicate better accuracy. The inference methods use Illumina reads; hifiasm uses HiFi reads. At 2× HiFi alone, hifiasm does not return both haplotypes, so F1 is marked NA. <a class="figure-link" href="figures/mhc_accuracy.svg">Open Figure 1 at full resolution</a></figcaption></figure>
-
-<figure id="figure-2"><div aria-label="Figure 2, scroll horizontally on small screens" class="figure-scroll" role="region" tabindex="0"><a aria-label="Open Figure 2 at full resolution" href="figures/mhc_phasing.svg"><img alt="SER and global mismatch percentage across read coverages" decoding="async" height="1104" loading="lazy" src="figures/mhc_phasing.svg" width="1392"/></a></div><figcaption><strong>Figure 2. Phasing error.</strong> We compare sequence-based SER (left) and global MM (right), both in percent. Lower values indicate fewer errors. Global MM uses one parental assignment across the entire output pair. VG + HapCUT2 at 2× has no evaluable diploid phase assignment; hifiasm at 2× HiFi alone has no diploid output. We mark their unavailable phasing metrics NA. <a class="figure-link" href="figures/mhc_phasing.svg">Open Figure 2 at full resolution</a></figcaption></figure>
-<aside class="highlight"><p><strong>Hi-C helps connect the two haplotypes over long distances.</strong> At total coverage, DipGenie v2’s global marker mismatch falls from 49.88% with Illumina alone to 0.80% with Illumina and Hi-C. This measures consistency of parental assignment; it does not mean that half of the DNA letters in the Illumina-only output are wrong.</p></aside>
-
-
+<section id="results"><h2>5. Results by evaluation metric</h2>
+<p>The comparison includes four genome-inference pipelines and one de novo assembler. The figures report every method and input setting, with numerical values above the bars. Total denotes 65.01× Illumina, 38.08× HiFi and 57.50× Hi-C. Thus, Total is the complete input for each read type, not a common sequencing depth across technologies.</p>
+<h3>Variant calling accuracy</h3>
+<p>At low sequencing depths, reference-panel information can support variant calling when the regional HiFi assembly is incomplete. Without Hi-C, DipGenie v2 has higher SNP and SV F1 than hifiasm at 4×, 8× and 16×; hifiasm does not return both haplotypes at 2×. With Hi-C, DipGenie v2 has higher SNP and SV F1 at 2×, 4× and 8×. These assembly runs fall below hifiasm’s usual coverage guidance, so the comparisons characterize low-depth behaviour rather than its recommended operating conditions.</p>
+<p>Hifiasm has the highest SNP F1 at 32× and Total in both input conditions, and at 16× with Hi-C. With Hi-C, its SNP F1 is 0.9895 at 16× and 0.9992 at 32×, compared with DipGenie v2’s 0.9861 and 0.9855. Among the inference pipelines, VG + HapCUT2 has the highest SNP F1 at 16×, 32× and Total without Hi-C, and at 32× and Total with Hi-C. At 32× with Hi-C, VG + HapCUT2 reaches SNP F1 of 0.9883.</p>
+<p>SV F1 gives a different comparison. DipGenie v2 has the highest SV F1 among the inference pipelines at every Illumina-only depth. With Hi-C, its SV F1 is numerically higher than hifiasm’s in all six settings, but differences are below 0.001 at 16× (0.9627 versus 0.9625) and 32× (0.9262 versus 0.9259). Without Hi-C, the 16× difference is also below 0.001 (0.9262 versus 0.9259). VG + HapCUT2 has the highest SV F1 at 32× with Hi-C, at 0.9265. These comparisons use 88 benchmark SVs.</p>
+<p>The nonmonotonic SV scores require further investigation. DipGenie v2’s SV F1 increases from 0.9197 at 4× to 0.9627 at 8× in both input conditions. After Truvari refinement, matched truth SVs increase from 79 to 84 of 88 and false-positive calls decrease from four to two. The five additional truth matches lie in one AT tandem-repeat region. Further analysis is needed to distinguish the contributions of repeat-sequence reconstruction and variant representation.</p>
+<figure id="figure-1"><div aria-label="Figure 1, scroll horizontally on small screens" class="figure-scroll" role="region" tabindex="0"><a aria-label="Open Figure 1 at full resolution" href="figures/mhc_accuracy.svg"><img alt="SNP and SV F1 across read coverages, with and without Hi-C" decoding="async" height="1104" loading="lazy" src="figures/mhc_accuracy.svg" width="1392"/></a></div><figcaption><strong>Figure 1. Variant calling accuracy.</strong> We compare SNP F1 (left) and SV F1 (right) without Hi-C (top) and with Hi-C (bottom). Higher F1 indicates a better balance of precision and recall. The inference methods use Illumina reads; hifiasm uses HiFi reads. At 2× HiFi alone, hifiasm does not return both haplotypes, so F1 is marked NA. <a class="figure-link" href="figures/mhc_accuracy.svg">Open Figure 1 at full resolution</a></figcaption></figure>
+<h3>Haplotype phasing</h3>
+<p>With Hi-C, DipGenie v2 has the lowest SER and global MM among evaluable inference outputs at each tested setting. At Total input, its SER is 1.01% and global MM is 0.80%. VG + HapCUT2 at 2× has no evaluable diploid phase assignment, although its variant calling and QV results remain available.</p>
+<p>HiFi assembly has lower phasing error at higher depths with Hi-C. At 16×, hifiasm and DipGenie v2 obtain SER of 0.29% and 1.22%, and global MM of 0.63% and 1.63%, respectively. At 32×, their SER values are 0.19% and 0.99%, and global MM values are 0.15% and 0.88%. The lower-depth F1 results therefore do not imply superiority across phasing metrics.</p>
+<figure id="figure-2"><div aria-label="Figure 2, scroll horizontally on small screens" class="figure-scroll" role="region" tabindex="0"><a aria-label="Open Figure 2 at full resolution" href="figures/mhc_phasing.svg"><img alt="SER and global mismatch percentage across read coverages" decoding="async" height="1104" loading="lazy" src="figures/mhc_phasing.svg" width="1392"/></a></div><figcaption><strong>Figure 2. Phasing error.</strong> We compare sequence-based SER (left) and global MM (right), both in percent. Lower percentages indicate lower error rates. Global MM uses one parental assignment across the entire output pair. VG + HapCUT2 at 2× has no evaluable diploid phase assignment; hifiasm at 2× HiFi alone has no diploid output. We mark their unavailable phasing metrics NA. <a class="figure-link" href="figures/mhc_phasing.svg">Open Figure 2 at full resolution</a></figcaption></figure>
+<aside class="highlight"><p><strong>Hi-C improves long-range parental assignment.</strong> At Total Illumina input, adding Hi-C to DipGenie v2 reduces global MM from 49.88% to 0.80%. SER changes from 0.95% to 1.01%. The reduction in global MM concerns consistency of parental-marker assignment across the output pair; it is distinct from the nucleotide error rate.</p></aside>
+<h3>Phase-block length</h3>
+<p>At Total input, adding Hi-C increases DipGenie v2’s phase-block N50 from 0.476 to 2.016 Mb. With Hi-C at 16×, hifiasm and DipGenie v2 have phase-block N50 of 1.019 and 0.680 Mb, respectively; at 32×, the values are 3.703 and 2.384 Mb. N50 describes phase-block length, while SER and global MM separately quantify assignment errors. One megabase (Mb) is one million bases.</p>
 <figure id="figure-3"><div aria-label="Figure 3, scroll horizontally on small screens" class="figure-scroll" role="region" tabindex="0"><a aria-label="Open Figure 3 at full resolution" href="figures/mhc_phase_block_n50.svg"><img alt="Phase-block N50 across read coverages, with and without Hi-C" decoding="async" height="691" loading="lazy" src="figures/mhc_phase_block_n50.svg" width="1392"/></a></div><figcaption><strong>Figure 3. Phase-block N50.</strong> We calculate N50 from Q100-marker phase blocks in each output, using the same Merqury parameters for every method. Higher values indicate longer phase blocks. N50 measures block length; Figure 2 separately measures phase errors and orientation across the output pair. <a class="figure-link" href="figures/mhc_phase_block_n50.svg">Open Figure 3 at full resolution</a></figcaption></figure>
-
-<figure id="figure-4"><div aria-label="Figure 4, scroll horizontally on small screens" class="figure-scroll" role="region" tabindex="0"><a aria-label="Open Figure 4 at full resolution" href="figures/mhc_qv.svg"><img alt="Sequence QV across read coverages, with and without Hi-C" decoding="async" height="691" loading="lazy" src="figures/mhc_qv.svg" width="1392"/></a></div><figcaption><strong>Figure 4. Sequence quality.</strong> We estimate QV from canonical 31-mers using the same complete Illumina read set for every method and depth. Each score combines both haplotypes by their k-mer occurrence counts. Higher QV indicates stronger read support for sequence accuracy. The evaluation reads overlap the Illumina inference inputs; QV does not measure completeness or phasing. The hifiasm 2× HiFi-only run has no diploid output and is marked NA. <a class="figure-link" href="figures/mhc_qv.svg">Open Figure 4 at full resolution</a></figcaption></figure>
-
-<figure id="figure-5"><div aria-label="Figure 5, scroll horizontally on small screens" class="figure-scroll" role="region" tabindex="0"><a aria-label="Open Figure 5 at full resolution" href="figures/mhc_runtime.svg"><img alt="Core inference, genotyping and assembly runtime across read coverages" decoding="async" height="691" loading="lazy" src="figures/mhc_runtime.svg" width="1392"/></a></div><figcaption><strong>Figure 5. Core runtime.</strong> We show wall-clock time in seconds on a logarithmic scale, using 64 physical cores. The timed commands perform joint inference for DipGenie, k-mer counting and haplotype sampling for VG, genotyping for PanGenie, or assembly for hifiasm. External alignment, PAV calling, HapCUT2 phasing, panel construction, reference indexing, read preparation and evaluation are excluded. The Hi-C pipelines reuse the Illumina-only inference/genotyping runs for DipGenie v1, VG and PanGenie. The hatched bar marks hifiasm's 2× HiFi run without diploid output. These measurements describe the timed components, not total pipeline runtime. <a class="figure-link" href="figures/mhc_runtime.svg">Open Figure 5 at full resolution</a></figcaption></figure>
-
-
-<div><h3>Where the gap remains</h3>
-<p>These HG002 MHC results show progress towards de novo assembly quality in variant calling, phasing and read-supported sequence quality. With Illumina and Hi-C reads, <code>DipGenie v2</code> combines high SNP and SV F1 with below 1% global MM and approximately 1% SER at total coverage. Its QV at 8× is already within 1.2 points of hifiasm at 16×. A gap remains at higher coverage: with HiFi and Hi-C at total coverage, hifiasm reaches SNP F1 of 0.9993, global MM of 0.13%, SER of 0.14% and QV of 49.97, compared with QV 47.39 for <code>DipGenie v2</code>.</p>
-<p><code>DipGenie v2</code> currently constructs inferred genomes from reference-haplotype segments and cannot discover novel alleles absent from the reference panel. Adding novel-variant support and improving variant inference and phasing could further narrow the gap to de novo assembly.</p>
-</div></section>
-<section id="broader-impact">
-  <h2>6. What closing the gap could enable</h2>
-  <p>The practical attraction of genome inference is the possibility of learning more from sequencing that has already been done. Accurate haplotypes could help researchers examine combinations of variants, distinguish changes carried on the same chromosome from changes on opposite copies, and study structural variation alongside small sequence differences. In large cohorts, those capabilities could support disease-association studies, immune genetics, research on drug response, and population history.</p>
-  <p>Realizing that potential will require reference panels that represent the people being studied. Expanding panels with diverse, high-quality assemblies could help make inference useful across populations, including groups historically underrepresented in genomic resources. GenomeIndia and All of Us illustrate why that representation matters. <a href="#ref-genomeindia">[1]</a> <a href="#ref-allofus">[3]</a> Long-read assembly can contribute new haplotypes to those panels, while inference can help study known variation in much larger short-read cohorts.</p>
-  <aside class="highlight">
-    <p><strong>A promising direction:</strong> use high-quality assemblies to expand what reference panels contain, then use genome inference to study that diversity in existing short-read datasets. The MHC results give a concrete example of progress in variant calling and phasing; broader validation would determine how widely the approach can be applied.</p>
-  </aside>
-  <p>This comparison covers one individual and one region. It does not establish whole-genome performance or clinical utility. The next steps are to test more individuals and regions, improve phasing and variant inference, and support novel alleles absent from the panel. The Hi-C results also motivate better ways to obtain or infer long-range phase when only archived short reads are available.</p>
+<h3>Sequence quality value</h3>
+<p>At 2×, DipGenie v2 reaches QV 43.56 without Hi-C and 44.54 with Hi-C. Among the tested depths, hifiasm first exceeds these values at 16× in the corresponding input condition. At 8×, DipGenie v2 reaches QV 47.08 without Hi-C and 47.00 with Hi-C, within 1.2 QV points of hifiasm at 16× in both conditions.</p>
+<p>These QVs estimate sequence error from k-mer agreement with the complete Illumina read set. Because that set includes inference reads, the comparison is not an independent assessment of nucleotide accuracy. QV also does not evaluate sequence completeness or haplotype phasing. At Total input with Hi-C, hifiasm reaches QV 49.97 and DipGenie v2 reaches QV 47.39.</p>
+<figure id="figure-4"><div aria-label="Figure 4, scroll horizontally on small screens" class="figure-scroll" role="region" tabindex="0"><a aria-label="Open Figure 4 at full resolution" href="figures/mhc_qv.svg"><img alt="Sequence QV across read coverages, with and without Hi-C" decoding="async" height="691" loading="lazy" src="figures/mhc_qv.svg" width="1392"/></a></div><figcaption><strong>Figure 4. Sequence quality value (QV).</strong> We estimate QV from canonical 31-mers using the same complete Illumina read set for every method and depth. Each score combines both haplotypes by their k-mer occurrence counts. Higher QV indicates a lower estimated per-base error probability. The evaluation reads overlap the Illumina inference inputs; QV does not measure completeness or phasing. The hifiasm 2× HiFi-only run has no diploid output and is marked NA. <a class="figure-link" href="figures/mhc_qv.svg">Open Figure 4 at full resolution</a></figcaption></figure>
+<h3>Processing time</h3>
+<p>Runtime is measured for the inference, genotyping or assembly stages specified in Figure 5. The measurements include native phasing within DipGenie v2 and hifiasm, but exclude external HapCUT2 phasing and other listed processing steps. They therefore compare the timed components rather than end-to-end pipeline execution.</p>
+<figure id="figure-5"><div aria-label="Figure 5, scroll horizontally on small screens" class="figure-scroll" role="region" tabindex="0"><a aria-label="Open Figure 5 at full resolution" href="figures/mhc_runtime.svg"><img alt="Core inference, genotyping and assembly runtime across read coverages" decoding="async" height="691" loading="lazy" src="figures/mhc_runtime.svg" width="1392"/></a></div><figcaption><strong>Figure 5. Runtime of the timed processing stages.</strong> We show wall-clock time in seconds on a logarithmic scale, using 64 physical cores. The timed commands perform joint inference for DipGenie, k-mer counting and haplotype sampling for VG, genotyping for PanGenie, or assembly for hifiasm. External alignment, PAV calling, HapCUT2 phasing, panel construction, reference indexing, read preparation and evaluation are excluded. The Hi-C pipelines reuse the Illumina-only inference/genotyping runs for DipGenie v1, VG and PanGenie. The hatched bar marks hifiasm's 2× HiFi run without diploid output. These measurements describe the timed components, not total pipeline runtime. <a class="figure-link" href="figures/mhc_runtime.svg">Open Figure 5 at full resolution</a></figcaption></figure>
+<h3>What the comparison establishes</h3>
+<p>The remaining differences depend on both the metric and the inference pipeline. At 32× with Hi-C, VG + HapCUT2 has the highest inference SNP F1, while DipGenie v2 has the lowest inference SER and global MM. Hifiasm has higher SNP F1 and lower phasing error than either pipeline. SV F1 differs by less than 0.001 among these three methods.</p>
+<p>At Total input, DipGenie v2 uses 65.01× Illumina and hifiasm uses 38.08× HiFi; both receive 57.50× Hi-C. DipGenie v2 and hifiasm respectively obtain SNP F1 of 0.9863 and 0.9993, SV F1 of 0.9627 and 0.9259, global MM of 0.80% and 0.13%, SER of 1.01% and 0.14%, and QV of 47.39 and 49.97. Similar SV F1 or QV in some settings therefore does not imply equivalent diploid reconstruction.</p>
 </section>
-
-
+<section id="broader-impact"><h2>6. Implications for genome inference</h2>
+<p>The MHC results support further development of genome inference as a way to recover phased variation from existing short-read datasets. More accurate haplotypes could support analyses of alleles in cis and in trans, structural variation, genotype–phenotype associations and population history. Applying the approach to cohorts would require evaluation across more individuals, populations and genomic regions.</p>
+<p>Panel composition is a central consideration. Haplotype-resolved assemblies from diverse populations can expand the sequence variation represented in a reference panel, including variation from populations underrepresented in existing resources. GenomeIndia and All of Us illustrate the importance of population representation. <a href="#ref-genomeindia">[1]</a> <a href="#ref-allofus">[3]</a> De novo assembly can supply new panel haplotypes, while genome inference can use those haplotypes to analyse larger short-read cohorts.</p>
+<aside class="highlight"><p><strong>Complementary roles for assembly and inference.</strong> Assembly expands the haplotype sequences available in reference panels. Genome inference can use that reference information to analyse existing short-read data. The potential benefit is broader access to phased variation, provided accuracy and computational requirements support cohort-scale application.</p></aside>
+<p>The evaluated DipGenie v2 model constructs inferred sequences from reference-haplotype segments and cannot discover novel alleles absent from its panel. This limitation is specific to the method, rather than a property of all genome-inference workflows. Supporting novel variants and improving variant inference and phasing are directions for further development.</p>
+<p>This comparison concerns one individual and one region. The additional Hi-C data used for long-range phasing are not part of the Illumina-only inputs. Extending the results to existing biobanks will therefore require both broader benchmarking and approaches to phasing under the data available in each cohort.</p>
+</section>
 <section id="reproducibility"><h2>7. Reproduce the comparison</h2>
 <p>The <a href="https://github.com/gsc74/DipGenie/blob/2c58b99ef43975e2b016c9538b8326c4eda3ab69/data/expts/MHC/README.md">MHC scripts</a> reproduce data preparation, inference, evaluation and the figures. Supporting data, including read identifiers, software versions and numerical results, are provided in <a href="https://github.com/gsc74/DipGenie/blob/2c58b99ef43975e2b016c9538b8326c4eda3ab69/data/expts/MHC/data.zip">data.zip</a>.</p>
 </section>
-<section id="takeaways">
-  <h2>8. Takeaways</h2>
-  <div class="highlight">
-    <ul>
-      <li><strong>Existing short reads contain an opportunity.</strong> Better inference could extract more useful haplotype information from large cohort datasets.</li>
-      <li><strong>The HG002 MHC results show measurable progress.</strong> With Hi-C, DipGenie v2 reaches structural-variant F1 comparable to or above regional hifiasm assembly at the tested depths, and below 1% global marker mismatch at total coverage.</li>
-      <li><strong>Sequence accuracy and phasing must be assessed together.</strong> Hi-C makes a large difference to long-range orientation, while higher-depth hifiasm retains advantages in SNP accuracy and phasing.</li>
-      <li><strong>The next step is a more complete reconstruction.</strong> Novel-variant support, more representative panels and broader evaluation could bring genome inference closer to de novo assembly quality.</li>
-    </ul>
-  </div>
-</section>
-
+<section id="takeaways"><h2>8. Takeaways</h2><div class="highlight"><ul>
+<li><strong>Genome inference and de novo assembly have different input requirements.</strong> Reference panels can support inference from Illumina paired-end reads; the hifiasm comparison uses PacBio HiFi reads. Hi-C supplies additional phasing evidence in both settings.</li>
+<li><strong>The performance comparison depends on the metric.</strong> With Hi-C, an inference pipeline achieves the highest SV F1 at each tested setting, while hifiasm has higher SNP F1 and lower SER and global MM than all four inference pipelines at 16×, 32× and Total.</li>
+<li><strong>Different inference algorithms lead on different metrics.</strong> At 32× with Hi-C, VG + HapCUT2 has the highest inference SNP F1, while DipGenie v2 has the lowest inference SER and global MM. The measured differences support specific conclusions about variant calling and phasing rather than overall equivalence to assembly.</li>
+<li><strong>Broader use requires broader evidence.</strong> Representative reference panels, support for novel variants, cohort-scale computational evaluation and validation across individuals and genomic regions are needed to establish how widely these results apply.</li>
+<li><strong>Data reuse motivates further algorithm development.</strong> More accurate inference could reduce the need for additional sequencing in cohorts with existing short reads. Any financial or turnaround benefit depends on the required accuracy, computational work and need for additional phasing data.</li></ul></div></section>
 <section id="references">
-  <h2>9. References and resources</h2>
-  <ol class="refs">
-    <li id="ref-genomeindia">Bhattacharyya et al. <a href="https://doi.org/10.1038/s41588-025-02153-x">Mapping genetic diversity with the GenomeIndia project</a>. <em>Nature Genetics</em> (2025). Sequencing context is also described in the Department of Biotechnology’s <a href="https://dbtindia.gov.in/sites/default/files/GenomeIndia-Digest-27-02-2024_1%20%281%29.pdf">GenomeIndia project digest</a>.</li>
-    <li id="ref-ukb">The UK Biobank Whole-Genome Sequencing Consortium. <a href="https://doi.org/10.1038/s41586-025-09272-9">Whole-genome sequencing of 490,640 UK Biobank participants</a>. <em>Nature</em> (2025).</li>
-    <li id="ref-allofus">The All of Us Research Program Genomics Investigators. <a href="https://doi.org/10.1038/s41586-023-06957-x">Genomic data in the All of Us Research Program</a>. <em>Nature</em> (2024). See also Mahmoud et al., <a href="https://doi.org/10.1038/s41467-024-44804-3">Utility of long-read sequencing for All of Us</a>, <em>Nature Communications</em> (2024), for the short-read resource and complementary long-read evaluation.</li>
-    <li id="ref-topmed">Taliun et al. <a href="https://doi.org/10.1038/s41586-021-03205-y">Sequencing of 53,831 diverse genomes from the NHLBI TOPMed Program</a>. <em>Nature</em> (2021).</li>
-    <li id="ref-mhc">Dilthey. <a href="https://doi.org/10.1016/j.biocel.2020.105882">State-of-the-art genome inference in the human MHC</a>. <em>International Journal of Biochemistry &amp; Cell Biology</em> (2021).</li>
-    <li id="ref-hifiasm">Cheng et al. <a href="https://doi.org/10.1038/s41587-022-01261-x">Haplotype-resolved assembly of diploid genomes without parental data</a>. <em>Nature Biotechnology</em> (2022). See the <a href="https://hifiasm.readthedocs.io/en/latest/faq.html#what-is-the-minimum-read-coverage-required-for-hifiasm">hifiasm coverage guidance</a> for the usual minimum of 13× per haplotype.</li>
-    <li id="ref-dipgenie">Doan and Chandra. <a href="https://doi.org/10.64898/2026.11.30.770268">Linkage-aware diploid genome inference using pangenome graphs</a>. Preprint (2026). Earlier method: Chandra, Doan and Gibney, <a href="https://doi.org/10.1101/2025.11.26.690754">Haplotype-resolved diploid genome inference on pangenome graphs</a>, preprint (2025).</li>
-    <li id="ref-panel">MHC reference haplotypes: <a href="https://zenodo.org/records/24690644">Zenodo dataset</a>. The experimental panel excludes HG002 and adds CHM13 v2.0 as a coordinate reference.</li>
-    <li id="ref-reads">HG002 input reads: Illumina <a href="https://www.ncbi.nlm.nih.gov/sra/?term=SRR11321732">SRR11321732</a>; PacBio Revio HiFi <a href="https://www.ncbi.nlm.nih.gov/sra/?term=SRR34290934">SRR34290934</a>; Hi-C from Jarvis et al., <a href="https://doi.org/10.1038/s41586-022-05325-5">Semi-automated assembly of high-quality diploid human reference genomes</a>, <em>Nature</em> (2022). Exact files and read subsets are documented in the reproducibility package.</li>
-    <li id="ref-truth">Genome in a Bottle. <a href="https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/release/AshkenazimTrio/HG002_NA24385_son/v5.0q/NIST_HG002_v5.0q_variant-benchmarksets_README.md">HG002 v5.0q benchmark documentation</a>. The benchmark derives from HG002 Q100 v1.1 assemblies.</li>
-    <li id="ref-merqury">Rhie et al. <a href="https://doi.org/10.1186/s13059-020-02134-9">Merqury: reference-free quality, completeness, and phasing assessment for genome assemblies</a>. <em>Genome Biology</em> (2020).</li>
-    <li id="ref-reproduction">DipGenie MHC experiment: <a href="https://github.com/gsc74/DipGenie/blob/2c58b99ef43975e2b016c9538b8326c4eda3ab69/data/docs/mhc_perf.md">source write-up at the version used for this article</a>, <a href="https://github.com/gsc74/DipGenie/tree/2c58b99ef43975e2b016c9538b8326c4eda3ab69/data/expts/MHC">scripts and configuration</a>, and <a href="https://github.com/gsc74/DipGenie/blob/2c58b99ef43975e2b016c9538b8326c4eda3ab69/data/expts/MHC/data.zip">supporting data</a>.</li>
-  </ol>
+<h2>9. References and resources</h2>
+<ol class="refs">
+<li id="ref-genomeindia">Bhattacharyya et al. <a href="https://doi.org/10.1038/s41588-025-02153-x">Mapping genetic diversity with the GenomeIndia project</a>. <em>Nature Genetics</em> (2025). Sequencing context is also described in the Department of Biotechnology’s <a href="https://dbtindia.gov.in/sites/default/files/GenomeIndia-Digest-27-02-2024_1%20%281%29.pdf">GenomeIndia project digest</a>.</li>
+<li id="ref-ukb">The UK Biobank Whole-Genome Sequencing Consortium. <a href="https://doi.org/10.1038/s41586-025-09272-9">Whole-genome sequencing of 490,640 UK Biobank participants</a>. <em>Nature</em> (2025).</li>
+<li id="ref-allofus">The All of Us Research Program Genomics Investigators. <a href="https://doi.org/10.1038/s41586-023-06957-x">Genomic data in the All of Us Research Program</a>. <em>Nature</em> (2024). See also Mahmoud et al., <a href="https://doi.org/10.1038/s41467-024-44804-3">Utility of long-read sequencing for All of Us</a>, <em>Nature Communications</em> (2024), for the short-read resource and complementary long-read evaluation.</li>
+<li id="ref-topmed">Taliun et al. <a href="https://doi.org/10.1038/s41586-021-03205-y">Sequencing of 53,831 diverse genomes from the NHLBI TOPMed Program</a>. <em>Nature</em> (2021).</li>
+<li id="ref-mhc">Dilthey. <a href="https://doi.org/10.1016/j.biocel.2020.105882">State-of-the-art genome inference in the human MHC</a>. <em>International Journal of Biochemistry &amp; Cell Biology</em> (2021).</li>
+<li id="ref-hifiasm">Cheng et al. <a href="https://doi.org/10.1038/s41587-022-01261-x">Haplotype-resolved assembly of diploid genomes without parental data</a>. <em>Nature Biotechnology</em> (2022). See the <a href="https://hifiasm.readthedocs.io/en/latest/faq.html#what-is-the-minimum-read-coverage-required-for-hifiasm">hifiasm coverage guidance</a> for the usual minimum of 13× per haplotype.</li>
+<li id="ref-dipgenie">Doan and Chandra. <a href="https://doi.org/10.64898/2026.11.30.770268">Linkage-aware diploid genome inference using pangenome graphs</a>. Preprint (2026). Earlier method: Chandra, Doan and Gibney, <a href="https://doi.org/10.1101/2025.11.26.690754">Haplotype-resolved diploid genome inference on pangenome graphs</a>, preprint (2025).</li>
+<li id="ref-panel">MHC reference haplotypes: <a href="https://zenodo.org/records/24690644">Zenodo dataset</a>. The experimental panel excludes HG002 and adds CHM13 v2.0 as a coordinate reference.</li>
+<li id="ref-reads">HG002 input reads: Illumina <a href="https://www.ncbi.nlm.nih.gov/sra/?term=SRR11321732">SRR11321732</a>; PacBio Revio HiFi <a href="https://www.ncbi.nlm.nih.gov/sra/?term=SRR34290934">SRR34290934</a>; Hi-C from Jarvis et al., <a href="https://doi.org/10.1038/s41586-022-05325-5">Semi-automated assembly of high-quality diploid human reference genomes</a>, <em>Nature</em> (2022). Exact files and read subsets are documented in the reproducibility package.</li>
+<li id="ref-truth">Genome in a Bottle. <a href="https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/release/AshkenazimTrio/HG002_NA24385_son/v5.0q/NIST_HG002_v5.0q_variant-benchmarksets_README.md">HG002 v5.0q benchmark documentation</a>. The benchmark derives from HG002 Q100 v1.1 assemblies.</li>
+<li id="ref-merqury">Rhie et al. <a href="https://doi.org/10.1186/s13059-020-02134-9">Merqury: reference-free quality, completeness, and phasing assessment for genome assemblies</a>. <em>Genome Biology</em> (2020).</li>
+<li id="ref-reproduction">DipGenie MHC experiment: <a href="https://github.com/gsc74/DipGenie/blob/2c58b99ef43975e2b016c9538b8326c4eda3ab69/data/docs/mhc_perf.md">source write-up at the version used for this article</a>, <a href="https://github.com/gsc74/DipGenie/tree/2c58b99ef43975e2b016c9538b8326c4eda3ab69/data/expts/MHC">scripts and configuration</a>, and <a href="https://github.com/gsc74/DipGenie/blob/2c58b99ef43975e2b016c9538b8326c4eda3ab69/data/expts/MHC/data.zip">supporting data</a>.</li>
+
+<li id="ref-seqcenter-prices">SeqCenter. <a href="https://www.seqcenter.com/service/illumina-dna-sequencing/illumina-whole-genome-sequencing/">Illumina whole-genome sequencing: packages, pricing and delivery</a>. Public service page; accessed 12 December 2026.</li>
+<li id="ref-qb3-prices">QB3 Berkeley. <a href="https://qb3.berkeley.edu/facility/genomics/rates/">Genomics rates and billing</a>. External-user rates effective for work completed after 1 June 2026; accessed 12 December 2026.</li>
+<li id="ref-oregon-prices">University of Oregon Genomics and Cell Characterization Core Facility. <a href="https://gc3f.uoregon.edu/rates">External-user rates</a>. Hi-C library preparation and NextSeq 2000 P1 sequencing; accessed 12 December 2026.</li>
+<li id="ref-illumina-specs">Illumina. <a href="https://www.illumina.com/systems/sequencing-platforms/novaseq-x-plus/specifications.html">NovaSeq X Series specifications</a>, accessed 12 December 2026; and <a href="https://www.illumina.com/content/dam/illumina/gcs/assembled-assets/marketing-literature/novaseq-6000-spec-sheet-m-gl-00271/novaseq-6000-spec-sheet-m-gl-00271.pdf#page=3">NovaSeq 6000 specification sheet, Table 1</a>, M-GL-00271 v2.0, 2022. Output and run-time specifications at 2 × 150 bp.</li>
+<li id="ref-illumina-prices">Illumina. <a href="https://supportassets.illumina.com/content/dam/illumina-marketing/documents/applications/cancer/7-26-2024-appendix-1.pdf#page=5">US list-price catalogue, page 5</a>. Revision dated 31 May 2024.</li>
+<li id="ref-revio-specs">PacBio. <a href="https://www.pacb.com/wp-content/uploads/Revio-specification-sheet.pdf">Revio SPRQ-Nx specification sheet</a>, revision 10, September 2026; <a href="https://www.pacb.com/wp-content/uploads/HiFi-systems-brochure.pdf#page=3">HiFi systems brochure, page 3</a>, revision 07, 29 June 2026; and <a href="https://www.pacb.com/revio/">Revio pricing notes</a>. Accessed 12 December 2026.</li>
+<li id="ref-nhgri-costs">National Human Genome Research Institute. <a href="https://www.genome.gov/about-genomics/fact-sheets/DNA-Sequencing-Costs-Data">DNA sequencing costs: data and methodology</a>, updated 16 May 2023; <a href="https://www.genome.gov/sites/default/files/media/files/2023-05/Sequencing_Cost_Data_Table_May2022.xls">source cost table through May 2022</a>.</li>
+</ol>
 </section>
 <footer>
-  <p><a href="#summary">Back to summary</a> · <a href="../../index.html#blogs-menu">Ghanshyam Chandra</a> · <a href="https://github.com/gsc74/DipGenie">DipGenie on GitHub</a></p>
-  <p>December 2026. Experimental results and figures accompany the linked MHC reproducibility package.</p>
+<p><a href="#summary">Back to summary</a> · <a href="../../index.html#blogs-menu">Ghanshyam Chandra</a> · <a href="https://github.com/gsc74/DipGenie">DipGenie on GitHub</a></p>
+<p>December 2026. Experimental results and figures accompany the linked MHC reproducibility package.</p>
 </footer>
-
-    </article>
-  </main>
+</article>
+</main>
 </body>
 </html>
