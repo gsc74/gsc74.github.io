@@ -536,7 +536,7 @@ z
     <text style="font-size: 11.5px; font-family: 'DejaVu Sans'; fill: #252525" transform="translate(491.556481 137.861674) rotate(-90)">50.61</text>
    </g>
    <g id="text_44">
-    <text style="font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: start" x="57.42" y="81.312" transform="rotate(-0 57.42 81.312)">Q100-based QV (Phred scale)</text>
+    <text style="font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: start" x="57.42" y="81.312" transform="rotate(-0 57.42 81.312)">QV</text>
    </g>
   </g>
   <g id="axes_2">
@@ -1046,7 +1046,7 @@ z
     <text style="font-size: 11.5px; font-family: 'DejaVu Sans'; fill: #252525" transform="translate(992.676481 137.861676) rotate(-90)">50.61</text>
    </g>
    <g id="text_88">
-    <text style="font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: start" x="558.54" y="81.312" transform="rotate(-0 558.54 81.312)">Q100-based QV (Phred scale)</text>
+    <text style="font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: start" x="558.54" y="81.312" transform="rotate(-0 558.54 81.312)">QV</text>
    </g>
   </g>
   <g id="text_89">
