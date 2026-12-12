@@ -81,7 +81,7 @@
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to article</a>
-<!-- Experimental data and figures: gsc74/DipGenie at 4a4e700049975ffdde25dbe150248c5b1ce8b1ef. -->
+<!-- Experimental data and figures: gsc74/DipGenie at 2f3654f2dfbfb1125aea84c87c74a36e84c59a2b. -->
 <main id="main-content">
 <article>
 <header>
@@ -93,7 +93,7 @@
 <section aria-labelledby="summary-title" class="highlight" id="summary">
 <h2 id="summary-title">Summary</h2>
 <p>Genome inference uses reference haplotypes to reconstruct genomes from sequencing reads. We assess its progress towards de novo assembly quality in the HG002 major histocompatibility complex (MHC), comparing DipGenie v2 and three other inference pipelines with the HiFi assembler hifiasm.</p>
-<p>With Hi-C, DipGenie v2 achieves SV F1 close to or higher than hifiasm’s at every tested depth. At 32×, it also achieves switch error and global haplotype-marker mismatch below 1%, although hifiasm has lower phasing error and higher SNP F1. At 8×, DipGenie v2’s sequence QV is within one point of hifiasm at 16×. These results show progress towards recovering assembly-quality haplotypes from short reads, with further improvements needed in SNP accuracy and phasing.</p>
+<p>At Total Illumina depth, adding Hi-C reduces DipGenie v2’s global haplotype-marker mismatch from 49.88% to 0.80%, while switch error rate remains around 1% (0.95% to 1.01%). At 32× with Hi-C, SV F1 is effectively tied for DipGenie v2, VG + HapCUT2 and hifiasm on the 88-SV benchmark; hifiasm has higher SNP F1 and lower phasing error. At 8×, DipGenie v2’s QV is within one point of hifiasm at 16×, which is below hifiasm’s usual coverage guidance. QV measures the accuracy of the returned sequence, not how much of each haplotype was recovered. <a href="#ref-hifiasm">[6]</a> <a href="#ref-merqury">[11]</a></p>
 </section>
 <nav aria-label="Contents" class="toc">
 <strong>In this article</strong><ol>
@@ -238,7 +238,7 @@
 <p><strong>Variant calling accuracy.</strong> F1 is the harmonic mean of precision and recall. We evaluate SNPs and structural variants (SVs; at least 50 bp) in their respective GIAB benchmark regions, using the same 15,357 normalized truth SNPs and 88 truth SVs for every method. SNP F1 is genotype-aware, computed with hap.py and RTG vcfeval; SV F1 is variant-level, computed with Truvari bench and refine. We call variants from sequence outputs with PAV 2.4.6 and use PanGenie’s native variant calls. F1 is evaluated before external phasing, so each HapCUT2 pipeline has the same F1 with and without Hi-C. <a href="#ref-truth">[10]</a> <a href="#ref-reproduction">[12]</a></p>
 <p><strong>Phasing.</strong> We use Q100 maternal- and paternal-specific 31-mers as markers, meaning sequences of 31 nucleotides present in one parental haplotype and absent from the other. The three measures describe assignment errors and phase-block length:</p>
 <ul>
-<li><strong>Switch error rate (SER)</strong> is the percentage of consecutive evaluated marker pairs assigned to different parental haplotypes, as reported by yak trioeval.</li>
+<li><strong>Switch error rate (SER)</strong> is the rate of parental-label switches between retained, nonoverlapping marker observations within contigs, expressed as a percentage by yak trioeval. <a href="#ref-yak">[20]</a></li>
 <li><strong>Global haplotype-marker mismatch (MM)</strong> is the smaller percentage of incorrectly assigned markers under the two possible maternal/paternal assignments for the entire output pair. We compute it from yak’s parental-marker counts summed over each output haplotype.</li>
 <li><strong>Phase-block N50</strong> is the largest length <var>L</var> for which blocks of length at least <var>L</var> account for at least half the total phase-block length. We use Merqury’s short-switch thresholds of 100 switches and 20,000 bp, with blocks restricted to individual contigs. <a href="#ref-merqury">[11]</a></li>
 </ul>
@@ -260,7 +260,7 @@
 <p>Adding Hi-C also increases DipGenie v2’s phase-block N50 from 0.476 to 2.016 Mb at Total input. At 32× with Hi-C, hifiasm and DipGenie v2 have phase-block N50 of 3.703 and 2.384 Mb, respectively.</p>
 <figure id="figure-3"><div aria-label="Figure 3, scroll horizontally on small screens" class="figure-scroll" role="region" tabindex="0"><a aria-label="Open Figure 3 at full resolution" href="figures/mhc_phase_block_n50.svg"><img alt="Phase-block N50 across read coverages, with and without Hi-C" decoding="async" height="691" loading="lazy" src="figures/mhc_phase_block_n50.svg" width="1392"/></a></div><figcaption><strong>Figure 3. Phase-block N50.</strong> We calculate N50 from Q100-marker phase blocks using the same Merqury parameters for every method. Higher values indicate longer phase blocks. <a class="figure-link" href="figures/mhc_phase_block_n50.svg">Open Figure 3 at full resolution</a></figcaption></figure>
 <h3>Sequence quality value</h3>
-<p>DipGenie v2 at 2× obtains QV 42.97 without Hi-C and 43.92 with Hi-C. Among the tested depths, hifiasm first exceeds these values at 16×. At 8×, DipGenie v2 reaches QV 46.60 without Hi-C and 46.54 with Hi-C, within one QV point of hifiasm at 16× (47.54 and 47.49, respectively). At Total input with Hi-C, hifiasm reaches QV 50.61 and DipGenie v2 reaches 46.91.</p>
+<p>DipGenie v2 at 2× obtains QV 42.97 without Hi-C and 43.92 with Hi-C. Among the tested depths, hifiasm first exceeds these values at 16×. At 8×, DipGenie v2 reaches QV 46.60 without Hi-C and 46.54 with Hi-C, within one QV point of hifiasm at 16× (47.54 and 47.49, respectively). The 16× HiFi runs are below hifiasm’s usual coverage guidance. QV measures the accuracy of the returned sequence, not how much of each haplotype was recovered. <a href="#ref-hifiasm">[6]</a> <a href="#ref-merqury">[11]</a> At Total input with Hi-C, hifiasm reaches QV 50.61 and DipGenie v2 reaches 46.91.</p>
 <figure id="figure-4"><div aria-label="Figure 4, scroll horizontally on small screens" class="figure-scroll" role="region" tabindex="0"><a aria-label="Open Figure 4 at full resolution" href="figures/mhc_qv.svg?v=796fe88eaafe"><img alt="Sequence QV across read coverages, with and without Hi-C" decoding="async" height="691" loading="lazy" src="figures/mhc_qv.svg?v=796fe88eaafe" width="1392"/></a></div><figcaption><strong>Figure 4. Sequence quality value (QV).</strong> We estimate QV against canonical 31-mers from both chromosome 6 haplotypes of HG002 Q100 v1.1. Higher values indicate lower estimated sequence error. The hifiasm 2× HiFi-only run has no diploid output and is marked NA. <a class="figure-link" href="figures/mhc_qv.svg?v=796fe88eaafe">Open Figure 4 at full resolution</a></figcaption></figure>
 <h3>Processing time</h3>
 <p>At Total input with Hi-C, DipGenie v2 takes 207.95 seconds for joint inference and hifiasm takes 16.98 seconds for assembly on 64 physical cores. Figure 5 reports the timed inference, genotyping and assembly stages; it excludes external variant calling and HapCUT2 phasing.</p>
@@ -273,7 +273,7 @@
 </section>
 <section id="reproducibility">
 <h2>7. Reproducibility</h2>
-<p>The <a href="https://github.com/gsc74/DipGenie/blob/4a4e700049975ffdde25dbe150248c5b1ce8b1ef/data/expts/MHC/README.md">MHC scripts</a> reproduce data preparation, inference, evaluation and figures. Read identifiers, configuration and numerical results are provided in <a href="https://github.com/gsc74/DipGenie/blob/4a4e700049975ffdde25dbe150248c5b1ce8b1ef/data/expts/MHC/data.zip">data.zip</a>. <a href="#ref-reproduction">[12]</a></p>
+<p>The <a href="https://github.com/gsc74/DipGenie/blob/2f3654f2dfbfb1125aea84c87c74a36e84c59a2b/data/expts/MHC/README.md">MHC scripts</a> reproduce data preparation, inference, evaluation and figures. Read identifiers, configuration and numerical results are provided in <a href="https://github.com/gsc74/DipGenie/blob/2f3654f2dfbfb1125aea84c87c74a36e84c59a2b/data/expts/MHC/data.zip">data.zip</a>. <a href="#ref-reproduction">[12]</a></p>
 </section>
 
 <section id="references">
@@ -290,7 +290,7 @@
 <li id="ref-reads">HG002 input reads: Illumina <a href="https://www.ncbi.nlm.nih.gov/sra/?term=SRR11321732">SRR11321732</a>; PacBio Revio HiFi <a href="https://www.ncbi.nlm.nih.gov/sra/?term=SRR34290934">SRR34290934</a>; Hi-C from Jarvis et al., <a href="https://doi.org/10.1038/s41586-022-05325-5">Semi-automated assembly of high-quality diploid human reference genomes</a>, <em>Nature</em> (2022). Exact files and read subsets are documented in the reproducibility package.</li>
 <li id="ref-truth">Genome in a Bottle. <a href="https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/release/AshkenazimTrio/HG002_NA24385_son/v5.0q/NIST_HG002_v5.0q_variant-benchmarksets_README.md">HG002 v5.0q benchmark documentation</a>. The benchmark derives from HG002 Q100 v1.1 assemblies. <a href="https://s3-us-west-2.amazonaws.com/human-pangenomics/T2T/HG002/assemblies/hg002v1.1.fasta.gz">Q100 v1.1 diploid assemblies</a> also provide the benchmark sequences for QV, SER and global MM.</li>
 <li id="ref-merqury">Rhie et al. <a href="https://doi.org/10.1186/s13059-020-02134-9">Merqury: reference-free quality, completeness, and phasing assessment for genome assemblies</a>. <em>Genome Biology</em> (2020).</li>
-<li id="ref-reproduction">DipGenie MHC experiment: <a href="https://github.com/gsc74/DipGenie/blob/4a4e700049975ffdde25dbe150248c5b1ce8b1ef/data/docs/mhc_perf.md">source write-up at the version used for this article</a>, <a href="https://github.com/gsc74/DipGenie/tree/4a4e700049975ffdde25dbe150248c5b1ce8b1ef/data/expts/MHC">scripts and configuration</a>, and <a href="https://github.com/gsc74/DipGenie/blob/4a4e700049975ffdde25dbe150248c5b1ce8b1ef/data/expts/MHC/data.zip">supporting data</a>.</li>
+<li id="ref-reproduction">DipGenie MHC experiment: <a href="https://github.com/gsc74/DipGenie/blob/2f3654f2dfbfb1125aea84c87c74a36e84c59a2b/data/docs/mhc_perf.md">source write-up at the version used for this article</a>, <a href="https://github.com/gsc74/DipGenie/tree/2f3654f2dfbfb1125aea84c87c74a36e84c59a2b/data/expts/MHC">scripts and configuration</a>, and <a href="https://github.com/gsc74/DipGenie/blob/2f3654f2dfbfb1125aea84c87c74a36e84c59a2b/data/expts/MHC/data.zip">supporting data</a>.</li>
 <li id="ref-seqcenter-prices">SeqCenter. <a href="https://www.seqcenter.com/service/illumina-dna-sequencing/illumina-whole-genome-sequencing/">Illumina whole-genome sequencing: packages, pricing and delivery</a>. Public service page; accessed 12 December 2026.</li>
 <li id="ref-qb3-prices">QB3 Berkeley. <a href="https://qb3.berkeley.edu/facility/genomics/rates/">Genomics rates and billing</a>. External-user rates effective for work completed after 1 June 2026; accessed 12 December 2026.</li>
 <li id="ref-oregon-prices">University of Oregon Genomics and Cell Characterization Core Facility. <a href="https://gc3f.uoregon.edu/rates">External-user rates</a>. Hi-C library preparation and NextSeq 2000 P1 sequencing; accessed 12 December 2026.</li>
@@ -298,7 +298,8 @@
 <li id="ref-illumina-prices">Illumina. <a href="https://supportassets.illumina.com/content/dam/illumina-marketing/documents/applications/cancer/7-26-2024-appendix-1.pdf#page=5">US list-price catalogue, page 5</a>. Revision dated 31 May 2024.</li>
 <li id="ref-revio-specs">PacBio. <a href="https://www.pacb.com/wp-content/uploads/Revio-specification-sheet.pdf">Revio SPRQ-Nx specification sheet</a>, revision 10, September 2026; <a href="https://www.pacb.com/wp-content/uploads/HiFi-systems-brochure.pdf#page=3">HiFi systems brochure, page 3</a>, revision 07, 29 June 2026; and <a href="https://www.pacb.com/revio/">Revio pricing notes</a>. Accessed 12 December 2026.</li>
 
-<li id="ref-graphasing"><a href="https://doi.org/10.1186/s13059-024-03409-1">Graphasing: phasing diploid genome assembly graphs with single-cell strand sequencing</a>. <em>Genome Biology</em> 25, 265 (2024). Uses Q100 assemblies for k-mer-based QV and phasing evaluation.</li></ol>
+<li id="ref-graphasing"><a href="https://doi.org/10.1186/s13059-024-03409-1">Graphasing: phasing diploid genome assembly graphs with single-cell strand sequencing</a>. <em>Genome Biology</em> 25, 265 (2024). Uses Q100 assemblies for k-mer-based QV and phasing evaluation.</li>
+<li id="ref-yak">Li. <a href="https://github.com/lh3/yak/blob/ef033d720e22/trioeval.c#L88-L107">yak trioeval: retained marker runs and nonoverlapping observation counts</a>. Source revision <code>ef033d720e22</code>, lines 88–107.</li></ol>
 </section>
 <footer>
 <p><a href="#summary">Back to summary</a> · <a href="../../index.html#blogs-menu">Ghanshyam Chandra</a> · <a href="https://github.com/gsc74/DipGenie">DipGenie on GitHub</a></p>
