@@ -729,13 +729,13 @@ z
    <g id="patch_41">
     <path d="M 939.228208 343.62
 L 949.699819 343.62
-L 949.699819 156.766966
-L 939.228208 156.766966
+L 949.699819 172.732873
+L 939.228208 172.732873
 z
 " clip-path="url(#peaf4da02a6)" style="fill: #0072b2; stroke: #ffffff; stroke-width: 0.45; stroke-linejoin: miter"/>
    </g>
    <g id="text_59">
-    <text style="font-size: 11.5px; font-family: 'DejaVu Sans'; fill: #252525" transform="translate(947.637294 152.766966) rotate(-90)">49.88</text>
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans'; fill: #252525" transform="translate(947.637294 168.732873) rotate(-90)">45.62</text>
    </g>
    <g id="patch_42">
     <path d="M 582.520791 343.62
@@ -762,13 +762,13 @@ z
    <g id="patch_44">
     <path d="M 729.707676 343.62
 L 740.179287 343.62
-L 740.179287 209.39335
-L 729.707676 209.39335
+L 740.179287 217.091862
+L 729.707676 217.091862
 z
 " clip-path="url(#peaf4da02a6)" style="fill: #cc79a7; stroke: #ffffff; stroke-width: 0.45; stroke-linejoin: miter"/>
    </g>
    <g id="text_62">
-    <text style="font-size: 11.5px; font-family: 'DejaVu Sans'; fill: #252525" transform="translate(738.116763 205.39335) rotate(-90)">35.83</text>
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans'; fill: #252525" transform="translate(738.116763 213.091862) rotate(-90)">33.78</text>
    </g>
    <g id="patch_45">
     <path d="M 803.301119 343.62
@@ -820,13 +820,13 @@ z
    <g id="patch_49">
     <path d="M 740.967473 343.62
 L 751.439084 343.62
-L 751.439084 157.417632
-L 740.967473 157.417632
+L 751.439084 160.225858
+L 740.967473 160.225858
 z
 " clip-path="url(#peaf4da02a6)" style="fill: #d55e00; stroke: #ffffff; stroke-width: 0.45; stroke-linejoin: miter"/>
    </g>
    <g id="text_68">
-    <text style="font-size: 11.5px; font-family: 'DejaVu Sans'; fill: #252525" transform="translate(749.37656 153.417632) rotate(-90)">49.71</text>
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans'; fill: #252525" transform="translate(749.37656 156.225858) rotate(-90)">48.96</text>
    </g>
    <g id="patch_50">
     <path d="M 814.560916 343.62
@@ -864,13 +864,13 @@ z
    <g id="patch_53">
     <path d="M 605.040385 343.62
 L 615.511996 343.62
-L 615.511996 172.323809
-L 605.040385 172.323809
+L 615.511996 193.580532
+L 605.040385 193.580532
 z
 " clip-path="url(#peaf4da02a6)" style="fill: #009e73; stroke: #ffffff; stroke-width: 0.45; stroke-linejoin: miter"/>
    </g>
    <g id="text_72">
-    <text style="font-size: 11.5px; font-family: 'DejaVu Sans'; fill: #252525" transform="translate(613.449471 168.323809) rotate(-90)">45.73</text>
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans'; fill: #252525" transform="translate(613.449471 189.580532) rotate(-90)">40.06</text>
    </g>
    <g id="patch_54">
     <path d="M 678.633827 343.62
@@ -897,35 +897,35 @@ z
    <g id="patch_56">
     <path d="M 825.820713 343.62
 L 836.292324 343.62
-L 836.292324 165.127544
-L 825.820713 165.127544
+L 836.292324 173.285978
+L 825.820713 173.285978
 z
 " clip-path="url(#peaf4da02a6)" style="fill: #009e73; stroke: #ffffff; stroke-width: 0.45; stroke-linejoin: miter"/>
    </g>
    <g id="text_75">
-    <text style="font-size: 11.5px; font-family: 'DejaVu Sans'; fill: #252525" transform="translate(834.229799 161.127544) rotate(-90)">47.65</text>
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans'; fill: #252525" transform="translate(834.229799 169.285978) rotate(-90)">45.47</text>
    </g>
    <g id="patch_57">
     <path d="M 899.414155 343.62
 L 909.885766 343.62
-L 909.885766 174.019189
-L 899.414155 174.019189
+L 909.885766 180.535012
+L 899.414155 180.535012
 z
 " clip-path="url(#peaf4da02a6)" style="fill: #009e73; stroke: #ffffff; stroke-width: 0.45; stroke-linejoin: miter"/>
    </g>
    <g id="text_76">
-    <text style="font-size: 11.5px; font-family: 'DejaVu Sans'; fill: #252525" transform="translate(907.823242 170.019189) rotate(-90)">45.28</text>
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans'; fill: #252525" transform="translate(907.823242 176.535012) rotate(-90)">43.54</text>
    </g>
    <g id="patch_58">
     <path d="M 973.007598 343.62
 L 983.479209 343.62
-L 983.479209 172.754218
-L 973.007598 172.754218
+L 983.479209 180.645382
+L 973.007598 180.645382
 z
 " clip-path="url(#peaf4da02a6)" style="fill: #009e73; stroke: #ffffff; stroke-width: 0.45; stroke-linejoin: miter"/>
    </g>
    <g id="text_77">
-    <text style="font-size: 11.5px; font-family: 'DejaVu Sans'; fill: #252525" transform="translate(981.416685 168.754218) rotate(-90)">45.62</text>
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans'; fill: #252525" transform="translate(981.416685 176.645382) rotate(-90)">43.51</text>
    </g>
    <g id="text_78">
     <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #555555" transform="translate(624.571299 338.62) rotate(-90)">NA</text>
@@ -933,13 +933,13 @@ z
    <g id="patch_59">
     <path d="M 689.893624 343.62
 L 700.365235 343.62
-L 700.365235 163.227247
-L 689.893624 163.227247
+L 700.365235 164.226652
+L 689.893624 164.226652
 z
 " clip-path="url(#peaf4da02a6)" style="fill: #454545; stroke: #ffffff; stroke-width: 0.45; stroke-linejoin: miter"/>
    </g>
    <g id="text_79">
-    <text style="font-size: 11.5px; font-family: 'DejaVu Sans'; fill: #252525" transform="translate(698.302711 159.227247) rotate(-90)">48.16</text>
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans'; fill: #252525" transform="translate(698.302711 160.226652) rotate(-90)">47.89</text>
    </g>
    <g id="patch_60">
     <path d="M 763.487067 343.62
@@ -986,7 +986,7 @@ z
     <text style="font-size: 11.5px; font-family: 'DejaVu Sans'; fill: #252525" transform="translate(992.676481 250.486298) rotate(-90)">23.80</text>
    </g>
    <g id="text_84">
-    <text style="font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: start" x="558.54" y="95.64" transform="rotate(-0 558.54 95.64)">Global mismatch rate (%)</text>
+    <text style="font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: start" x="558.54" y="95.64" transform="rotate(-0 558.54 95.64)">Hamming error rate (%)</text>
    </g>
   </g>
   <g id="axes_3">
@@ -1830,13 +1830,13 @@ z
    <g id="patch_116">
     <path d="M 605.040385 724.5
 L 615.511996 724.5
-L 615.511996 540.027198
-L 605.040385 540.027198
+L 615.511996 574.481466
+L 605.040385 574.481466
 z
 " clip-path="url(#p1528b10d50)" style="fill: #009e73; stroke: #ffffff; stroke-width: 0.45; stroke-linejoin: miter"/>
    </g>
    <g id="text_158">
-    <text style="font-size: 11.5px; font-family: 'DejaVu Sans'; fill: #252525" transform="translate(613.449471 536.027198) rotate(-90)">49.25</text>
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans'; fill: #252525" transform="translate(613.449471 570.481466) rotate(-90)">40.05</text>
    </g>
    <g id="patch_117">
     <path d="M 678.633827 724.5
@@ -1960,7 +1960,7 @@ z
     <text style="font-size: 11.5px; font-family: 'DejaVu Sans'; fill: #252525" transform="translate(992.676481 720.008092) rotate(-90)">0.13</text>
    </g>
    <g id="text_170">
-    <text style="font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: start" x="558.54" y="476.52" transform="rotate(-0 558.54 476.52)">Global mismatch rate (%)</text>
+    <text style="font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: start" x="558.54" y="476.52" transform="rotate(-0 558.54 476.52)">Hamming error rate (%)</text>
    </g>
   </g>
   <g id="text_171">
