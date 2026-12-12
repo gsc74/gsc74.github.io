@@ -103,7 +103,7 @@ L 0 3
      </g>
     </g>
     <g id="text_7">
-     <text style="font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: middle" x="281.88" y="393.687719" transform="rotate(-0 281.88 393.687719)">Read coverage</text>
+     <text style="font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: middle" x="281.88" y="393.687719" transform="rotate(-0 281.88 393.687719)">Read depth</text>
     </g>
    </g>
    <g id="matplotlib.axis_2">
@@ -610,7 +610,7 @@ z
      </g>
     </g>
     <g id="text_51">
-     <text style="font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: middle" x="783" y="393.687719" transform="rotate(-0 783 393.687719)">Read coverage</text>
+     <text style="font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: middle" x="783" y="393.687719" transform="rotate(-0 783 393.687719)">Read depth</text>
     </g>
    </g>
    <g id="matplotlib.axis_4">

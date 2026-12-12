@@ -1076,7 +1076,7 @@ z
      </g>
     </g>
     <g id="text_91">
-     <text style="font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: middle" x="281.88" y="760.491719" transform="rotate(-0 281.88 760.491719)">Read coverage</text>
+     <text style="font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: middle" x="281.88" y="760.491719" transform="rotate(-0 281.88 760.491719)">Read depth</text>
     </g>
    </g>
    <g id="matplotlib.axis_6">
@@ -1571,7 +1571,7 @@ z
      </g>
     </g>
     <g id="text_134">
-     <text style="font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: middle" x="783" y="760.491719" transform="rotate(-0 783 760.491719)">Read coverage</text>
+     <text style="font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: middle" x="783" y="760.491719" transform="rotate(-0 783 760.491719)">Read depth</text>
     </g>
    </g>
    <g id="matplotlib.axis_8">
