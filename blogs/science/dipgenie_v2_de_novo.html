@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Progress towards de novo assembly quality in the human MHC | Ghanshyam Chandra</title>
+  <title>Progress of diploid genome inference algorithms towards de novo assembly quality in the human MHC | Ghanshyam Chandra</title>
   <meta name="author" content="Ghanshyam Chandra">
-  <meta name="description" content="Can short-read diploid genome inference approach long-read assembly quality? A reproducible HG002 MHC comparison of DipGenie v2, hifiasm and other inference pipelines, with and without Hi-C.">
+  <meta name="description" content="Assessing how closely diploid genome inference algorithms using Illumina paired-end reads approach the variant calling accuracy and phasing of de novo HiFi assembly in the HG002 MHC.">
   <link rel="canonical" href="https://gsc74.github.io/blogs/science/dipgenie_v2_de_novo.html">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Progress towards de novo assembly quality in the human MHC">
-  <meta property="og:description" content="Why existing short-read data matter, and what a direct comparison of diploid genome inference with HiFi assembly shows in HG002’s MHC.">
+  <meta property="og:title" content="Progress of diploid genome inference algorithms towards de novo assembly quality in the human MHC">
+  <meta property="og:description" content="Assessing how closely diploid genome inference algorithms using Illumina paired-end reads approach the variant calling accuracy and phasing of de novo HiFi assembly in the HG002 MHC.">
   <meta property="og:url" content="https://gsc74.github.io/blogs/science/dipgenie_v2_de_novo.html">
   <style>
     :root { color-scheme: light; }
@@ -86,8 +86,8 @@
 <header>
   <nav class="nav" aria-label="Breadcrumb"><a href="../../index.html#blogs-menu">Home / Blogs</a> · <a href="https://github.com/gsc74/DipGenie">DipGenie</a></nav>
   <p class="eyebrow"><time datetime="2026-12">December 2026</time> · Ghanshyam Chandra</p>
-  <h1>Progress towards de novo assembly quality in the human MHC</h1>
-  <p class="standfirst">Can the short reads we already have reveal more of the two genomes we inherit? We compare diploid genome inference with long-read assembly in a challenging, medically relevant region.</p>
+  <h1>Progress of diploid genome inference algorithms towards de novo assembly quality in the human MHC</h1>
+  <p class="standfirst">We assess how closely diploid genome inference algorithms using Illumina paired-end reads approach the variant calling accuracy and phasing of de novo HiFi assembly in the HG002 major histocompatibility complex (MHC).</p>
 </header>
 
 <section class="highlight" id="summary" aria-labelledby="summary-title">
@@ -155,7 +155,7 @@
   <p>The reference panel provides information that can be particularly helpful when few reads cover a region. It also constrains the answer: the current DipGenie v2 method cannot introduce a novel allele missing from the panel. Long-read assembly and panel-based inference therefore start with different information and have different strengths.</p>
   <p><strong>HiFi and Hi-C are different inputs.</strong> HiFi reads provide long, accurate stretches of DNA sequence. Hi-C read pairs provide evidence linking DNA regions that were close together inside a cell. Both inference and assembly can use that linkage to help assign distant variants to the same haplotype. We test each method with and without Hi-C to distinguish local sequence accuracy from long-range phasing.</p>
   <h3>Why the MHC?</h3>
-  <p>The major histocompatibility complex on chromosome 6 contains genes central to immune recognition. Its extensive variation, repeated sequences and long haplotypes make it both medically relevant and difficult to reconstruct. Better inference in the MHC can support research on immune-related traits and disease associations. <a href="#ref-mhc">[5]</a> Here we focus on HG002 because high-quality benchmark sequences let us measure errors in the inferred and assembled haplotypes.</p>
+  <p>The major histocompatibility complex on chromosome 6 contains genes central to immune recognition. Its extensive variation, repeated sequences and long haplotypes make the region difficult to reconstruct. Better inference in the MHC can support research on immune-related traits and disease associations. <a href="#ref-mhc">[5]</a> Here we focus on HG002 because high-quality benchmark sequences let us measure errors in the inferred and assembled haplotypes.</p>
   <p><strong>Closing the gap</strong> means approaching assembly quality on several measures at once: recovering the right variants, assigning them to the right copy, maintaining phase over long distances, and recovering accurate sequence. A high score on one measure does not establish that the entire diploid genome has been reconstructed correctly. The experiment below measures those dimensions separately.</p>
 </section>
 
