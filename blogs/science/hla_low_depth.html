@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How accurately can genome inference type HLA genes from low-depth reads? | Ghanshyam Chandra</title><meta name="author" content="Ghanshyam Chandra">
+<meta name="description" content="HLA typing from low-depth Illumina reads: an HG002 comparison and the potential to reuse cohort sequencing data for population HLA research.">
+<style>
+    :root { color-scheme: light; }
+    * { box-sizing: border-box; }
+    html { scroll-padding-top: 20px; }
+    body { font-family: Arial, sans-serif; line-height: 1.68; max-width: 1080px; margin: 0 auto; padding: 24px; color: #17221d; background: #fff; font-size: 17px; }
+    h1, h2, h3 { line-height: 1.25; color: #17221d; }
+    h1 { font-size: clamp(2rem, 4.5vw, 2.75rem); letter-spacing: -0.025em; margin: 12px 0 20px; max-width: 30ch; }
+    h2 { font-size: 1.55rem; margin: 2.2em 0 0.8em; }
+    h3 { font-size: 1.15rem; margin: 1.6em 0 0.6em; }
+    p { margin: 1em 0; }
+    a { color: #0645ad; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+    a:hover { color: #163d28; }
+    a:focus-visible, [tabindex]:focus-visible { outline: 3px solid #277f52; outline-offset: 4px; }
+    .nav { font-size: 0.9rem; margin-bottom: 2em; }
+    .nav a { text-decoration: none; }
+    .eyebrow { color: #526159; font-size: 0.9rem; margin-bottom: 0.4em; }
+    .standfirst { color: #46534c; font-size: 1.17rem; max-width: 80ch; }
+    .highlight { background: #f0fff4; border-left: 4px solid #38a169; padding: 18px 22px; margin: 26px 0; }
+    .highlight h2 { font-size: 1.15rem; margin: 0 0 12px; }
+    .highlight > :first-child { margin-top: 0; }
+    .highlight > :last-child { margin-bottom: 0; }
+    li { margin: 0.5em 0; }
+    ul, ol { padding-left: 1.5em; }
+    .toc { background: #f8f9fb; border: 1px solid #ddd; padding: 18px 22px; margin: 28px 0; }
+    .toc ol { columns: 2; column-gap: 3em; margin-bottom: 0; font-size: 0.94rem; }
+    .toc li { break-inside: avoid; }
+    .approaches { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 24px 0; }
+    .approach { border: 1px solid #d4ded8; background: #f8faf9; padding: 18px 22px; }
+    .approach h3 { margin-top: 0; }
+    .approach p:last-child { margin-bottom: 0; }
+    table { border-collapse: collapse; width: 100%; font-size: 0.92em; margin: 0; line-height: 1.55; }
+    caption { text-align: left; font-weight: bold; padding: 0 0 12px; }
+    th, td { border: 1px solid #ccd5ce; padding: 10px 12px; vertical-align: top; text-align: left; }
+    thead th { background: #eef3f0; }
+    tbody th { background: #f8faf9; font-weight: 600; }
+    .table-scroll { overflow-x: auto; margin: 24px 0; }
+    .table-scroll table { min-width: 620px; }
+    code { font-family: Consolas, 'Liberation Mono', monospace; font-size: 0.88em; overflow-wrap: anywhere; }
+    figure { margin: 34px 0; padding: 0; }
+    .figure-scroll { overflow-x: auto; background: #fff; border: 1px solid #e3e8e5; }
+    .figure-scroll a { display: block; min-width: 800px; }
+    figure img { display: block; width: 100%; height: auto; }
+    figcaption { margin-top: 14px; font-size: 0.92rem; color: #3a463f; }
+    .figure-link { display: block; font-size: 0.87rem; margin-top: 6px; }
+    .refs { font-size: 0.92rem; }
+    .refs li { margin-bottom: 14px; }
+    .ieee-refs { padding-left: 0; list-style: none; }
+    .ieee-refs li { position: relative; padding-left: 3em; }
+    .ieee-refs .ref-number { position: absolute; left: 0; white-space: nowrap; }
+    footer { border-top: 1px solid #dce4df; margin-top: 42px; padding-top: 20px; font-size: 0.88rem; color: #526159; }
+    .skip-link { position: absolute; left: -10000px; }
+    .skip-link:focus { position: static; }
+    @media (max-width: 700px) {
+      body { padding: 18px; font-size: 16px; }
+      .toc ol { columns: 1; }
+      .approaches { grid-template-columns: 1fr; }
+      .highlight, .toc, .approach { padding: 16px; }
+      .figure-scroll::before { content: 'Swipe to inspect the values, or open the full-resolution figure below.'; display: block; padding: 10px; font-size: 0.8rem; color: #526159; }
+    }
+    @media print {
+      body { max-width: none; padding: 0; font-size: 11pt; }
+      .toc, .nav, .figure-link, .skip-link { display: none; }
+      .figure-scroll a, .table-scroll table { min-width: 0; }
+      .figure-scroll, .table-scroll { overflow: visible; }
+      .figure-scroll::before { display: none; }
+      figure, .highlight { break-inside: avoid; }
+      a { color: inherit; }
+    }
+  </style></head><body><a class="skip-link" href="#main-content">Skip to article</a><nav class="nav"><a href="../../index.html#blogs-menu">Home / Blogs</a></nav><main id="main-content">
+<article><header><p class="eyebrow">Published <time datetime="2026-12-17T06:38:09Z">17 December 2026</time> · Ghanshyam Chandra</p><h1>How accurately can genome inference type HLA genes from low-depth reads?</h1><p class="standfirst">We assess HLA typing from low-depth Illumina reads and its potential for reusing population sequencing data, comparing genome inference with targeted typing methods and regional HiFi assembly.</p></header><section id="summary" class="highlight" aria-labelledby="summary-title"><h2 id="summary-title">Summary</h2><p>At 2× Illumina read depth, DipGenie v2 + Immuannot correctly identifies all 12 HLA allele copies across six HG002 genes at both two- and three-field resolution. It retains this accuracy at every tested depth. COSIGT + Immuannot reaches the same result from 16× Illumina depth, as do FuFiHLA and hifiasm + Immuannot from 16× HiFi depth. The low-depth hifiasm runs are below its recommended minimum read depth.</p>
+<p>This result motivates using pangenome-based genome inference to obtain HLA types from existing short-read cohorts. If the accuracy extends across individuals and populations, those reads could support population-scale HLA resources without an additional sequencing assay.</p></section><nav class="toc" aria-label="Contents"><strong>In this article</strong><ol><li><a href="#motivation">Motivation</a></li><li><a href="#approaches">Genome inference and HLA typing</a></li><li><a href="#experimental-design">Experimental design</a></li><li><a href="#evaluation">Evaluation metrics</a></li><li><a href="#results">Results</a></li><li><a href="#broader-impact">Discussion and conclusions</a></li><li><a href="#reproducibility">Reproducibility</a></li><li><a href="#references">References</a></li></ol></nav><section id="motivation" aria-labelledby="motivation-title"><h2 id="motivation-title">1. Motivation</h2><p>Human leukocyte antigen (HLA) genes encode proteins involved in antigen presentation. Their alleles are studied in disease susceptibility and drug response, making accurate HLA typing useful for population genetics and association studies. <a href="#ref-hla-population">[1]</a> HLA typing identifies the alleles present at specified HLA loci using <a href="https://hla.alleles.org/pages/nomenclature/naming_alleles/">standardized allele names</a>. We ask whether genome inference can provide those calls when the available read depth is low.</p>
+<p>Large sequencing projects already provide the inputs for this research. The following published reports describe national and population-scale resources; the counts refer to the cited releases.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Project</th>
+<th style="text-align: right;">Whole-genome sequences in the cited report</th>
+<th>Relevance to HLA research</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GenomeIndia</td>
+<td style="text-align: right;">10,074 individuals sequenced; 83 population groups (2025)</td>
+<td>Population diversity for studying HLA allele distributions in India. <a href="#ref-genomeindia">[2]</a></td>
+</tr>
+<tr>
+<td>UK Biobank</td>
+<td style="text-align: right;">490,640 participants (2025)</td>
+<td>Illumina genomes linked to extensive phenotype data for association studies. <a href="#ref-ukb">[3]</a></td>
+</tr>
+<tr>
+<td>All of Us</td>
+<td style="text-align: right;">245,388 participants (2024)</td>
+<td>A diverse US cohort with genomic data linked to surveys and electronic health records. <a href="#ref-allofus">[4]</a></td>
+</tr>
+</tbody>
+</table>
+</div><h3>Reusing reads reduces additional laboratory work</h3>
+<p>Computational HLA typing can reuse whole-genome reads, avoiding the cost and laboratory time of an additional HLA assay while still requiring computation and quality control. HLAminer demonstrated HLA typing from existing sequencing datasets. <a href="#ref-reuse">[5]</a> HLA inference from existing reads is already used in population studies, including an analysis of British African participants in UK Biobank. <a href="#ref-hla-population">[1]</a> A comparison of short-read and long-read sequencing costs is presented in our MHC genome-inference blog. <a href="#ref-mhc-costs">[6]</a></p>
+<p>For prospective studies, accurate low-depth typing could reduce the amount of sequencing needed per participant. The appropriate read depth must be established across the population and required typing resolution. The UK Biobank and All of Us datasets above were sequenced at approximately 30×. <a href="#ref-ukb">[3]</a> <a href="#ref-allofus">[4]</a> Our 2× experiment therefore does not describe their typical input; it measures the pipelines’ HG002 typing accuracy across the tested read depths.</p>
+<h3>Towards population-scale HLA resources</h3>
+<div class="highlight"><p>Consistently annotated HLA calls could extend national genomic resources with allele frequencies and genotype–phenotype associations. GenomeIndia offers an opportunity to study underrepresented Indian populations; UK Biobank and All of Us provide large cohorts with linked phenotypes. Reference-panel representation and typing accuracy across populations will determine whether low-depth inference can serve that purpose. Existing HLA studies show why ancestry and reference-panel composition need explicit evaluation. <a href="#ref-hla-population">[1]</a></p></div></section><section id="approaches" aria-labelledby="approaches-title"><h2 id="approaches-title">2. Genome inference and HLA typing</h2><p>Many short reads are compatible with more than one HLA allele. At low read depth, fewer informative reads are available to distinguish the alternatives. <a href="#ref-t1k">[7]</a> Targeted HLA methods infer alleles at specified loci, while diploid genome inference reconstructs two haplotypes across a larger genomic region. We use DipGenie v2 to infer haplotypes of the major histocompatibility complex (MHC) as mosaics of reference haplotypes, then assign HLA allele names with Immuannot. <a href="#ref-dipgenie">[8]</a> <a href="#ref-immuannot">[9]</a></p>
+<p>HLA typing from general sequencing data is an established task, addressed by methods such as T1K and SpecHLA. <a href="#ref-t1k">[7]</a> <a href="#ref-spechla">[10]</a> Pangenome-based HLA typing has also been evaluated in cohorts using COSIGT. <a href="#ref-cosigt">[11]</a> Here, we compare low-depth allele typing and exact gene-sequence recovery against the same HG002 truth sequences.</p></section><section id="experimental-design" aria-labelledby="experimental-design-title"><h2 id="experimental-design-title">3. Experimental design</h2><p>We evaluate HLA-A, HLA-B, HLA-C, HLA-DRB1, HLA-DQA1 and HLA-DQB1 against the <a href="https://s3-us-west-2.amazonaws.com/human-pangenomics/T2T/HG002/assemblies/hg002v1.1.fasta.gz">T2T HG002 Q100 v1.1 assemblies</a> and their Immuannot annotations. These six genes are supported by every method in the comparison. <a href="#ref-immuannot">[9]</a></p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Dataset (SRA)</th>
+<th style="text-align: right;">Total read depth</th>
+<th>Evaluated methods</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Illumina paired-end reads (2 × 250 bp)</td>
+<td><a href="https://www.ncbi.nlm.nih.gov/sra/?term=SRR11321732">SRR11321732</a></td>
+<td style="text-align: right;">65.01×</td>
+<td>DipGenie v2 + Immuannot; COSIGT + Immuannot; SpecHLA; T1K</td>
+</tr>
+<tr>
+<td>PacBio HiFi reads</td>
+<td><a href="https://www.ncbi.nlm.nih.gov/sra/?term=SRR34290934">SRR34290934</a></td>
+<td style="text-align: right;">38.08×</td>
+<td>FuFiHLA; hifiasm + Immuannot</td>
+</tr>
+</tbody>
+</table>
+</div><p>For each read type, we evaluate a series of nested MHC subsets at 2×, 4×, 8×, 16×, 32× and Total. Methods using the same read type receive identical subsets. We use reads from the MHC interval on CHM13 v2.0 chromosome 6:28,381,555–33,301,857. Read depth is the number of input bases divided by the 4,920,303-base haploid interval. The labels describe nominal MHC read depth, which can differ from depth at an individual HLA gene. No Hi-C reads are used. Total uses all available regional reads and is not a matched-read-depth comparison.</p>
+<p>DipGenie v2 and COSIGT use the same panel of reference haplotypes, excluding HG002. DipGenie v2 infers two MHC haplotypes; COSIGT selects a reference-haplotype pair independently at each HLA locus. The pipelines and their versions are listed below. We use IPD-IMGT/HLA 3.55.0 for Immuannot, T1K and SpecHLA allele annotation; FuFiHLA uses its native 3.59.0 references. The reference alleles named by the Q100 annotations have identical sequences in both releases, although the complete databases differ. Input preparation and reference construction are documented in the <a href="https://github.com/gsc74/DipGenie/blob/master/data/docs/hla_perf.md">HLA performance report</a>.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Tool or pipeline</th>
+<th>Version / commit</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DipGenie v2 + Immuannot</code></td>
+<td>v2.0; <code>b3455553783f</code>; Immuannot <code>31362c370123</code></td>
+<td>Infers two MHC haplotypes from Illumina reads and the pangenome graph; Immuannot assigns HLA allele names to the inferred sequences. <a href="#ref-dipgenie">[8]</a></td>
+</tr>
+<tr>
+<td><code>COSIGT + Immuannot</code></td>
+<td>0.2; workflow <code>4b345e6c17c4</code>; Immuannot <code>31362c370123</code></td>
+<td>Selects the haplotype pair whose graph-node coverage profile best matches the Illumina reads by cosine similarity. <a href="#ref-cosigt">[11]</a></td>
+</tr>
+<tr>
+<td><code>SpecHLA</code></td>
+<td>1.0.14; FreeBayes 1.3.2</td>
+<td>Reconstructs HLA sequences and assigns allele names from Illumina reads. <a href="#ref-spechla">[10]</a></td>
+</tr>
+<tr>
+<td><code>T1K</code></td>
+<td>1.0.10-r263; <code>9f09f4dccee4</code></td>
+<td>Infers HLA genotypes from read alignments to allele references. <a href="#ref-t1k">[7]</a></td>
+</tr>
+<tr>
+<td><code>FuFiHLA</code></td>
+<td>0.2.4</td>
+<td>Reconstructs HLA consensus sequences and assigns allele names from HiFi reads. <a href="#ref-fufihla">[12]</a></td>
+</tr>
+<tr>
+<td><code>hifiasm + Immuannot</code></td>
+<td>0.25.0-r726; <code>ec9a8b222d14</code>; Immuannot <code>31362c370123</code></td>
+<td>Assembles MHC HiFi reads without a reference panel; Immuannot assigns HLA allele names to the assembled sequences. <a href="#ref-hifiasm-method">[13]</a></td>
+</tr>
+</tbody>
+</table>
+</div><p>The 2×–16× HiFi runs are below hifiasm’s usual minimum of 13× per haplotype, approximately 26× under our depth definition. We compare the tested pipelines at matched nominal read depths; their performance does not establish a general advantage of one sequencing technology.</p></section><section id="evaluation" aria-labelledby="evaluation-title"><h2 id="evaluation-title">4. Evaluation metrics</h2><p><strong>Allele typing accuracy.</strong> We match predicted and truth allele copies one-to-one within each gene. Missing and unresolved calls count as incorrect; an ambiguous call is resolved only if all alternatives agree at the evaluated resolution. <a href="https://hla.alleles.org/pages/nomenclature/naming_alleles/">Two-field names</a> distinguish protein sequences; a third field distinguishes synonymous coding differences, and a fourth distinguishes noncoding differences. All 12 copies are evaluated at two and three fields. Four-field accuracy uses the same 11 copies for every supporting method because paternal Q100 HLA-DRB1 lacks a resolved fourth-field name. We do not score T1K at four fields. Numeric-field accuracy does not evaluate expression-status suffixes.</p>
+<p><strong>Exact gene-sequence recovery.</strong> We require the complete annotated Q100 sequence without substitutions, insertions, deletions or ambiguous bases. Both-copy recovery requires nonoverlapping output intervals matching the two Q100 copies. All 12 copies are evaluated, including paternal HLA-DRB1. For COSIGT, we evaluate each gene only in the two sequences selected for that locus. Allele typing and sequence recovery do not assess phase between genes.</p>
+<p><strong>Runtime and peak memory.</strong> We include inference or assembly and Immuannot where applicable. COSIGT timing also includes the initial alignment of regional reads. We sum sequential elapsed times and take the maximum resident set size (RSS). We run all jobs on the same Intel® Xeon® Platinum 8592+ configuration with 64 physical cores and 512 GiB of memory. We report one measured run per pipeline and depth, excluding reference preparation and read extraction. The targeted tools process their supported genes, whereas DipGenie v2 and hifiasm reconstruct the MHC; the workloads therefore differ.</p></section><section id="results" aria-labelledby="results-title"><h2 id="results-title">5. Results</h2><h3>Allele typing accuracy</h3>
+<p>DipGenie v2 + Immuannot has the highest two- and three-field typing accuracy among the evaluated pipelines at 2×–8×, with 12/12 correct calls at each depth. At 4× and 8×, COSIGT + Immuannot identifies nine and 11 copies, respectively, and reaches 12/12 from 16×. FuFiHLA identifies 11 at each of the two lower depths, while hifiasm + Immuannot identifies three and ten, respectively (Figure 1). T1K's low-depth outputs include ambiguous alternatives; we credit only calls resolved at the evaluated resolution. For the six evaluated genes, SpecHLA returns no calls at 2×–4×; at 8×, four calls are incorrect and eight copies are uncalled.</p>
+<!-- BEGIN GENERATED FIGURE 1 -->
+<figure id="figure-1"><div class="figure-scroll"><a href="figures/hla_typing.svg"><img alt="Two-field and three-field HLA typing accuracy" src="figures/hla_typing.png"></a></div><figcaption><strong>Figure 1. HLA allele typing accuracy.</strong> We compare two-field (left) and three-field (right) accuracy across the six genes. Bars give percentages and labels give correct copies out of 12. DipGenie v2, COSIGT, SpecHLA and T1K use Illumina reads; FuFiHLA and hifiasm use HiFi reads. Failed denotes FuFiHLA's execution failure at 2× after no HLA-A reads passed its read-selection step. Hatched bars mark hifiasm's incomplete 2× output; missing copies remain in the denominator. Total uses different available read depths for the two technologies.</figcaption></figure><!-- END GENERATED FIGURE 1 -->
+
+<p>At four fields, DipGenie v2 identifies 11/11 evaluable allele copies correctly at 4× and 8× and 10/11 at the remaining tested depths. COSIGT + Immuannot identifies 7/11 at 2×, 8/11 at 4×, and 10/11 from 8×. FuFiHLA and hifiasm + Immuannot reach 11/11 from 16×. The complete results, including four-field calls and ambiguity counts, are retained in <a href="https://github.com/gsc74/DipGenie/blob/master/data/expts/HLA/hla_data.zip">hla_data.zip</a>.</p>
+<h3>Exact gene-sequence recovery</h3>
+<p>DipGenie v2 recovers 10/12 complete gene sequences at 2× and 11/12 at 4× and 8×. At 16× and above it recovers 10/12, with differences in paternal HLA-C and HLA-DRB1 despite correct two- and three-field names. COSIGT recovers 7/12 at 2×, 8/12 at 4×, and 10/12 from 8×. FuFiHLA recovers 11/12 from 16×, and hifiasm recovers 11/12 at 16×–32× and 12/12 at Total (Figure 2). SpecHLA's returned sequences contain masked bases or sequence differences, so none meet the exact full-gene criterion.</p>
+<!-- BEGIN GENERATED FIGURE 2 -->
+<figure id="figure-2"><div class="figure-scroll"><a href="figures/hla_recovery.svg"><img alt="Exact recovery of HLA gene copies and both copies of each gene" src="figures/hla_recovery.png"></a></div><figcaption><strong>Figure 2. Exact gene-sequence recovery.</strong> We count complete Q100 copies recovered without differences (left; denominator 12) and genes for which both copies are exact (right; denominator six). A match must span the complete Q100 gene sequence. Hatched bars mark hifiasm’s incomplete 2× output; Failed denotes FuFiHLA’s execution failure. T1K reports allele calls rather than reconstructed gene sequences and is omitted.</figcaption></figure><!-- END GENERATED FIGURE 2 -->
+
+<h3>Processing time and peak memory</h3>
+<p>The low-depth typing result comes with a higher computational cost than T1K. At 2×, DipGenie v2 + Immuannot takes 134.20 seconds with peak RSS of 14.48 GiB; the inference stage takes 105.17 seconds and has a peak RSS of 2.92 GiB. COSIGT + Immuannot takes 33.33 seconds and 15.82 GiB, while T1K takes 6.13 seconds and 2.82 GiB at this depth (Figure 3).</p>
+<!-- BEGIN GENERATED FIGURE 3 -->
+<figure id="figure-3"><div class="figure-scroll"><a href="figures/hla_runtime.svg"><img alt="HLA pipeline elapsed time and peak resident set size" src="figures/hla_runtime.png"></a></div><figcaption><strong>Figure 3. Processing time and peak memory.</strong> We show elapsed seconds (left) and peak RSS in GiB (right), including Immuannot for DipGenie v2, COSIGT and hifiasm. Both vertical axes use logarithmic scales. Failed FuFiHLA runs are not plotted as successful measurements. Hifiasm's 2× time includes annotation of its available output, although its second haplotype is empty. Stage-specific measurements and all numerical results are included in <a href="https://github.com/gsc74/DipGenie/blob/master/data/expts/HLA/hla_data.zip">hla_data.zip</a>.</figcaption></figure><!-- END GENERATED FIGURE 3 --></section><section id="broader-impact" aria-labelledby="broader-impact-title"><h2 id="broader-impact-title">6. Discussion and conclusions</h2><div class="highlight"><p>The HG002 comparison shows that a general genome-inference method can support accurate HLA allele typing at low Illumina read depth. Its advantage in allele typing is clearest at the lower matched read depths. Complete gene reconstruction remains a separate requirement: correct two- and three-field calls can coexist with differences in the reconstructed gene sequences, and hifiasm recovers all 12 complete gene sequences at Total HiFi input.</p>
+</div><p>For cohort research, the potential benefit is obtaining HLA genotypes from data that have already been collected. Applied consistently across populations, such calls could support national databases of HLA genotypes and allele frequencies for association studies without an additional sequencing assay for every participant. We propose evaluating this use of genome inference across diverse individuals, read lengths and reference panels. The present six-gene HG002 benchmark establishes a result to test at that scale, rather than population-wide accuracy or a replacement for clinical HLA typing.</p></section><section id="reproducibility" aria-labelledby="reproducibility-title"><h2 id="reproducibility-title">7. Reproducibility</h2><p>The <a href="https://github.com/gsc74/DipGenie/blob/master/data/docs/hla_perf.md">HLA performance report</a> contains the experimental details and numerical results. <a href="https://github.com/gsc74/DipGenie/tree/master/data/expts/HLA">Reproduction scripts</a> and <code>hla_data.zip</code> preserve the native outputs, scoring criteria and figure data.</p></section><section id="references"><h2>8. References</h2><ol class="refs ieee-refs"><li id="ref-hla-population"><span class="ref-number">[1]</span>Y. Liu <em>et al.</em>, “Uncovering genetic diversity and admixture of British Africans with HLA alleles inferred from whole genome sequencing,” <em>Eur. J. Hum. Genet.</em>, vol. 33, no. 8, pp. 1057–1065, 2025, doi: <a href="https://doi.org/10.1038/s41431-025-01888-9">10.1038/s41431-025-01888-9</a>.</li><li id="ref-genomeindia"><span class="ref-number">[2]</span>C. Bhattacharyya <em>et al.</em>, “Mapping genetic diversity with the GenomeIndia project,” <em>Nat. Genet.</em>, vol. 57, no. 4, pp. 767–773, 2025, doi: <a href="https://doi.org/10.1038/s41588-025-02153-x">10.1038/s41588-025-02153-x</a>.</li><li id="ref-ukb"><span class="ref-number">[3]</span>The UK Biobank Whole-Genome Sequencing Consortium, “Whole-genome sequencing of 490,640 UK Biobank participants,” <em>Nature</em>, vol. 645, no. 8081, pp. 692–701, 2025, doi: <a href="https://doi.org/10.1038/s41586-025-09272-9">10.1038/s41586-025-09272-9</a>.</li><li id="ref-allofus"><span class="ref-number">[4]</span>The All of Us Research Program Genomics Investigators, “Genomic data in the All of Us Research Program,” <em>Nature</em>, vol. 627, no. 8003, pp. 340–346, 2024, doi: <a href="https://doi.org/10.1038/s41586-023-06957-x">10.1038/s41586-023-06957-x</a>.</li><li id="ref-reuse"><span class="ref-number">[5]</span>R. L. Warren <em>et al.</em>, “Derivation of HLA types from shotgun sequence datasets,” <em>Genome Med.</em>, vol. 4, Art. no. 95, 2012, doi: <a href="https://doi.org/10.1186/gm396">10.1186/gm396</a>.</li><li id="ref-mhc-costs"><span class="ref-number">[6]</span>G. Chandra, “<a href="https://gsc74.github.io/blogs/science/dipgenie_v2_de_novo.html#sequencing-costs">How close is diploid genome inference to de novo assembly in the HG002 MHC?</a>” Blog, Dec. 12, 2026.</li><li id="ref-t1k"><span class="ref-number">[7]</span>L. Song, G. Bai, X. S. Liu, B. Li, and H. Li, “Efficient and accurate KIR and HLA genotyping with massively parallel sequencing data,” <em>Genome Res.</em>, vol. 33, no. 6, pp. 923–931, 2023, doi: <a href="https://doi.org/10.1101/gr.277585.122">10.1101/gr.277585.122</a>.</li><li id="ref-dipgenie"><span class="ref-number">[8]</span>W. T. Doan and G. Chandra, “Linkage-aware diploid genome inference using pangenome graphs,” <em>bioRxiv</em>, preprint, 2026, doi: <a href="https://doi.org/10.64898/2026.11.30.770268">10.64898/2026.11.30.770268</a>.</li><li id="ref-immuannot"><span class="ref-number">[9]</span>Y. Zhou, L. Song, and H. Li, “Full-resolution HLA and KIR gene annotations for human genome assemblies,” <em>Genome Res.</em>, vol. 34, no. 11, pp. 1931–1941, 2024, doi: <a href="https://doi.org/10.1101/gr.278985.124">10.1101/gr.278985.124</a>.</li><li id="ref-spechla"><span class="ref-number">[10]</span>S. Wang <em>et al.</em>, “SpecHLA enables full-resolution HLA typing from sequencing data,” <em>Cell Rep. Methods</em>, vol. 3, no. 9, Art. no. 100589, 2023, doi: <a href="https://doi.org/10.1016/j.crmeth.2023.100589">10.1016/j.crmeth.2023.100589</a>.</li><li id="ref-cosigt"><span class="ref-number">[11]</span>D. Bolognini <em>et al.</em>, “COSIGT: population-scalable genotyping of complex loci from low-coverage sequencing data using pangenome graphs,” <em>Genome Biol.</em>, vol. 27, Art. no. 286, 2026, doi: <a href="https://doi.org/10.1186/s13059-026-04242-4">10.1186/s13059-026-04242-4</a>.</li><li id="ref-fufihla"><span class="ref-number">[12]</span>J. Hu, Q. Qin, H. Li, and Y. Zhou, “FuFiHLA: a tool for full-field HLA typing from long-read data,” <em>Bioinformatics</em>, vol. 42, no. 5, Art. no. btag231, 2026, doi: <a href="https://doi.org/10.1093/bioinformatics/btag231">10.1093/bioinformatics/btag231</a>.</li><li id="ref-hifiasm-method"><span class="ref-number">[13]</span>H. Cheng <em>et al.</em>, “Haplotype-resolved assembly of diploid genomes without parental data,” <em>Nat. Biotechnol.</em>, vol. 40, no. 9, pp. 1332–1335, 2022, doi: <a href="https://doi.org/10.1038/s41587-022-01261-x">10.1038/s41587-022-01261-x</a>.</li></ol><details class="refs"><summary>Additional source links</summary><ul><li><a href="https://hifiasm.readthedocs.io/en/latest/faq.html#what-is-the-minimum-read-coverage-required-for-hifiasm">hifiasm documentation on minimum read depth</a></li><li><a href="https://hla.alleles.org/pages/nomenclature/naming_alleles/">IPD-IMGT/HLA allele nomenclature</a></li><li><a href="https://s3-us-west-2.amazonaws.com/human-pangenomics/T2T/HG002/assemblies/hg002v1.1.fasta.gz">T2T HG002 Q100 v1.1 diploid assembly</a></li><li><a href="https://www.ncbi.nlm.nih.gov/sra/?term=SRR11321732">Illumina reads (SRA: SRR11321732)</a></li><li><a href="https://www.ncbi.nlm.nih.gov/sra/?term=SRR34290934">HiFi reads (SRA: SRR34290934)</a></li><li><a href="https://github.com/gsc74/DipGenie/blob/master/data/docs/hla_perf.md">HLA performance report</a></li><li><a href="https://github.com/gsc74/DipGenie/tree/master/data/expts/HLA">Reproduction scripts and configuration</a></li><li><a href="https://github.com/gsc74/DipGenie/blob/master/data/expts/HLA/hla_data.zip">Supporting sequences, allele calls and resource measurements</a></li></ul></details>
+</section></article>
+</main></body></html>
