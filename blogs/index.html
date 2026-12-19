@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Blog Index - Optimization Techniques</title>
+<title>Blogs</title>
 <style>
     body {
         font-family: Arial, sans-serif;
@@ -22,9 +22,9 @@
     p {
         animation: fadeIn 0s ease-in-out;
     }
-    ul {
-        list-style-type: none;
-        padding: 0;
+    ol {
+        list-style-type: decimal;
+        padding-inline-start: 2rem;
         margin: 20px 0;
     }
     li {
@@ -69,65 +69,64 @@
 </head>
 <body>
 
-<h1>Blog Index</h1>
-<p style="text-align: center;">A collection of articles on algorithms and computational techniques in Artificial Intelligence (AI), Parallel Computing, and Computational Genomics.</p>
+<h1>Blogs</h1>
+<p style="text-align: center;">Tutorials on AI systems, parallel computing, and algorithms.</p>
 
-<ul>
-    <li><a href="science/hla_low_depth.html">How accurately can genome inference type HLA genes from low-depth reads?</a><p>A six-gene HG002 comparison of genome inference, targeted HLA typing and regional HiFi assembly.</p></li>
+<ol>
     <li>
-        <a href="train_index.html">1) How to train your first LLM? </a>
+        <a href="train_index.html">How to train your first LLM? </a>
         <p>This blog introduces the concept of training large language models (LLMs) from scratch, covering the fundamental steps and practices.</p>
     </li>
 
     <li>
-        <a href="tensor_parallelism.html">2) A Beginner's Guide to Tensor Parallelism in Autoregressive LLM Inference </a>
+        <a href="tensor_parallelism.html">A Beginner's Guide to Tensor Parallelism in Autoregressive LLM Inference </a>
         <p>This blog introduces the concept of tensor parallelism in the context of autoregressive large language model (LLM) inference. It covers the basics of distributing tensor computations across multiple GPUs to accelerate model inference.</p>
     </li>
 
     <li>
-        <a href="tp_ep_moe.html">3) A Beginner's Guide to Tensor Parallelism + Expert Parallelism in MoE LLM Inference</a>
+        <a href="tp_ep_moe.html">A Beginner's Guide to Tensor Parallelism + Expert Parallelism in MoE LLM Inference</a>
         <p>This blog explores advanced parallelism techniques in large language models, including tensor parallelism, expert parallelism, and mixture of experts (MoE) strategies.</p>
     </li>
 
     <li>
-        <a href="self_attention_article.html">4) A Beginner's Guide to Understanding Self-Attention in Autoregressive LLMs</a>
+        <a href="self_attention_article.html">A Beginner's Guide to Understanding Self-Attention in Autoregressive LLMs</a>
         <p>This blog explains self-attention in transformers from a systems perspective, focusing on runtime and memory complexity.</p>
     </li>
 
     <li>
-        <a href="kv_cache.html">5) A Beginner's Guide to Understanding KV Caches in Autoregressive LLMs</a>
+        <a href="kv_cache.html">A Beginner's Guide to Understanding KV Caches in Autoregressive LLMs</a>
         <p>This blog explains KV caches in transformers from a systems perspective, focusing on runtime and memory complexity, prefix caching, and quantization techniques.</p>
     </li>
 
     <li>
-        <a href="mat_mul_cpu.html">6) Optimization Techniques for Matrix Multiplication on CPUs</a>
+        <a href="mat_mul_cpu.html">Optimization Techniques for Matrix Multiplication on CPUs</a>
         <p>A deep dive into various optimization techniques for matrix multiplication, including tiling, loop unrolling, parallelization, and AVX-512 SIMD on modern CPUs.</p>
     </li>
     <li>
-        <a href="mat_mul_gpu.html">7) Optimization Techniques for Matrix Multiplication on GPUs</a>
+        <a href="mat_mul_gpu.html">Optimization Techniques for Matrix Multiplication on GPUs</a>
         <p>A deep dive into matrix multiplication on A100 GPUs, exploring naive, shared memory, and WMMA tensor core approaches.</p>
     </li>
     <li>
-        <a href="roofline.html">8) Roofline Analysis of Matrix Multiplication</a>
+        <a href="roofline.html">Roofline Analysis of Matrix Multiplication</a>
         <p>We explore the roofline analysis of matrix multiplication. The roofline plot provides insights into whether a program is memory-bound (limited by data transfer rate) or compute-bound (limited by available computational throughput).</p>
     </li>
     <li>
-        <a href="par_NW.html">9) Parallel Needleman-Wunsch Algorithm</a>
+        <a href="par_NW.html">Parallel Needleman-Wunsch Algorithm</a>
         <p>We explore the anti-diagonal parallelization technique for the Needleman-Wunsch algorithm.</p>
     </li>
     <li>
-        <a href="prefix_sums_gpu.html">10) Understanding GPU Programming on NVIDIA A100 GPUs with Parallel Prefix Sums</a>
+        <a href="prefix_sums_gpu.html">Understanding GPU Programming on NVIDIA A100 GPUs with Parallel Prefix Sums</a>
         <p>This blog explores the fundamentals of GPU programming using parallel prefix sums as a case study. It demonstrates various CUDA implementations, including naive, shared memory, and dynamic parallelism, highlighting the performance benefits of efficient memory management and GPU architecture on NVIDIA A100 GPUs.</p>
     </li>
     <li>
-        <a href="par_nw_heu.html">11) Heuristic-Based Parallel Needleman-Wunsch Algorithm </a>
+        <a href="par_nw_heu.html">Heuristic-Based Parallel Needleman-Wunsch Algorithm </a>
         <p>This blog introduces a heuristic-based parallelization strategy for the Needleman-Wunsch (NW) algorithm, a cornerstone of bioinformatics used for global sequence alignment. Traditionally, the NW algorithm faces challenges in parallelization due to its sequential dependencies in dynamic programming computations. The proposed heuristic employs iterative dynamic programming with chunk-based computations, overlapping boundaries, and iterative updates, achieving both correctness and scalability.</p>
     </li>
     <!-- <li>
-        <a href="WFA_cpu.html">8) Accelerating Edit Distance Computation with Wavefront Alignment and AVX-512 </a>
+        <a href="WFA_cpu.html">Accelerating Edit Distance Computation with Wavefront Alignment and AVX-512 </a>
         <p>This blog explores the Wavefront Alignment algorithm for efficient edit distance computation and demonstrates how AVX-512 vectorization accelerates performance. Experimental results highlight significant runtime improvements on large DNA sequences.</p>
     </li> -->
-</ul>
+</ol>
 
 </body>
 </html>
